@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국인 영어 말하기 어려움 원인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  /* 레이아웃: 왼쪽에 고정 목차, 오른쪽에 720px 본문 한 단.
+     색: 차가운 종이 위의 잉크, 강조는 OMR 답안지의 붉은 분홍 하나. */
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #19202a;
+  --ink-2: #566072;
+  --rule: #dde1e7;
+  --axis: #c3c9d2;
+  --accent: #d1345b;
+  --accent-ink: #b3264a;
+  --link: #1f5a94;
+  --tint: #fbeef2;
+  --viz-muted: #9aa3b0;
+  --shadow: 0 6px 24px rgb(20 28 40 / .14);
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171c;
+    --surface: #1b1f26;
+    --ink: #e6e9ee;
+    --ink-2: #a3acb9;
+    --rule: #2c323c;
+    --axis: #434b58;
+    --accent: #ef6a92;
+    --accent-ink: #f48aaa;
+    --link: #8bb8e8;
+    --tint: #2a1d24;
+    --viz-muted: #5f6979;
+    --shadow: 0 6px 24px rgb(0 0 0 / .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171c;
+  --surface: #1b1f26;
+  --ink: #e6e9ee;
+  --ink-2: #a3acb9;
+  --rule: #2c323c;
+  --axis: #434b58;
+  --accent: #ef6a92;
+  --accent-ink: #f48aaa;
+  --link: #8bb8e8;
+  --tint: #2a1d24;
+  --viz-muted: #5f6979;
+  --shadow: 0 6px 24px rgb(0 0 0 / .5);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 28px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+strong { font-weight: 600; }
+
+/* 공통 격자: 목차 220px + 본문 720px */
+.grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 720px);
+  column-gap: 64px;
+  justify-content: center;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.grid > .col-main { grid-column: 2; min-width: 0; }
+
+/* 머리말 */
+.masthead { padding-top: 72px; padding-bottom: 44px; }
+.eyebrow {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--accent-ink);
+}
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(32px, 5.4vw, 50px);
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.dek {
+  margin: 20px 0 0;
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.meta b { font-weight: 600; color: var(--ink); }
+
+/* 목차 */
+.toc {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 28px;
+  align-self: start;
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--ink-2);
+}
+.toc ol { margin: 0; padding: 0; list-style: none; }
+.toc a {
+  display: block;
+  padding: 6px 8px 6px 14px;
+  border-left: 2px solid var(--rule);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.toc a:hover { color: var(--ink); }
+.toc a[aria-current="true"] { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
+.toc li ol { display: none; }
+.toc li.open ol { display: block; }
+.toc li ol a { padding-left: 28px; font-size: 13px; }
+.toc li ol a[aria-current="true"] { font-weight: 500; }
+
+/* 핵심 요약 */
+.brief { border-top: 3px solid var(--ink); padding-top: 26px; }
+.brief h2 {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--accent-ink);
+}
+.brief-answer {
+  margin: 0 0 30px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.brief-answer strong { font-weight: 700; box-shadow: inset 0 -0.55em 0 var(--tint); }
+.brief-list { margin: 0; padding: 0; list-style: none; }
+.brief-list li {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  column-gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.brief-list li:last-child { border-bottom: 1px solid var(--rule); }
+.brief-kicker {
+  padding-top: 3px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.brief-kicker:hover { color: var(--accent-ink); text-decoration: underline; }
+.brief-list h3 { margin: 0 0 4px; font-size: 17.5px; font-weight: 600; line-height: 1.55; }
+.brief-list p { margin: 0; font-size: 15.5px; line-height: 1.75; color: var(--ink-2); }
+.brief-caveat { margin: 16px 0 0; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+
+/* 본문 */
+.report { margin-top: 72px; }
+.report h2 {
+  margin: 88px 0 28px;
+  padding-top: 22px;
+  border-top: 2px solid var(--ink);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(24px, 3.6vw, 30px);
+  line-height: 1.42;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.report h2:first-child { margin-top: 0; }
+.report h2 .kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--accent-ink);
+}
+.report h2 .h-sub {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.report h3 {
+  margin: 52px 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.report p { margin: 0 0 1.2em; }
+.report p.lead { font-size: 18.5px; line-height: 1.85; }
+.report p.source-line { margin-top: -8px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+
+q[lang="en"] {
+  quotes: "\201C" "\201D" "\2018" "\2019";
+  font-family: var(--serif);
+  font-size: .97em;
+  color: var(--ink-2);
+}
+.vtag {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 6px;
+  border: 1px solid var(--axis);
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--ink-2);
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+sup.cite { font-size: 11.5px; line-height: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+sup.cite a { padding: 3px 1px; font-weight: 500; text-decoration: none; }
+sup.cite a:hover { text-decoration: underline; }
+.cite-sep { color: var(--ink-2); margin-right: 1px; }
+
+.note {
+  margin: 30px 0;
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  background: var(--tint);
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+.note p { margin: 0; }
+
+.table-wrap {
+  margin: 30px 0 22px;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.6; }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; font-size: 13.5px; color: var(--ink-2); border-bottom: 1px solid var(--axis); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 500; }
+.t-stats { min-width: 640px; }
+.t-stats th:nth-child(n+2):nth-child(-n+5),
+.t-stats td:nth-child(n+2):nth-child(-n+5) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t-compare { min-width: 660px; font-size: 14px; }
+.t-compare th, .t-compare td { padding-left: 12px; padding-right: 12px; }
+.t-compare td:first-child { min-width: 7.5em; }
+
+/* 그림 */
+.fig {
+  margin: 34px 0;
+  padding: 22px 24px 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.fig figcaption { margin-bottom: 20px; }
+.fig figcaption strong { display: block; font-size: 16.5px; font-weight: 600; line-height: 1.5; }
+.fig figcaption span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+.fig h4 { margin: 0 0 10px; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.fig h4 small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-2); }
+.fig .fig-note { margin: 18px 0 0; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+
+.sm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 28px; }
+.bar-row { display: grid; grid-template-columns: 3.3em minmax(0, 1fr); align-items: center; column-gap: 8px; height: 26px; font-size: 13.5px; }
+.bar-label { color: var(--ink-2); }
+.bar-track { display: flex; align-items: center; gap: 7px; height: 100%; border-left: 1px solid var(--axis); }
+.bar { flex: 0 0 calc((100% - 46px) * var(--v)); height: 14px; background: var(--viz-muted); border-radius: 0 4px 4px 0; }
+.bar-val { font-variant-numeric: tabular-nums; }
+.bar-row.is-key .bar { background: var(--accent); }
+.bar-row.is-key .bar-label, .bar-row.is-key .bar-val { font-weight: 700; color: var(--ink); }
+
+.rank + .rank { margin-top: 22px; }
+.rank-plot { position: relative; height: 84px; margin: 0 46px; }
+.rank-line { position: absolute; left: 0; right: 0; top: 41px; height: 1px; background: var(--axis); }
+.rank-line::before, .rank-line::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--axis); }
+.rank-line::before { left: 0; }
+.rank-line::after { right: 0; }
+.rank-end { position: absolute; top: 41px; transform: translateY(-50%); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.rank-end-l { right: 100%; margin-right: 10px; }
+.rank-end-r { left: 100%; margin-left: 10px; }
+.rank-pt { position: absolute; left: calc(var(--p) * 100%); top: 0; height: 100%; width: 0; }
+.rank-pt i { position: absolute; top: 35px; left: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--viz-muted); box-shadow: 0 0 0 2px var(--surface); }
+.rank-tag { position: absolute; top: 4px; left: 0; transform: translateX(-50%); font-size: 13px; line-height: 1.5; color: var(--ink-2); white-space: nowrap; }
+.rank-pt.is-key i { background: var(--accent); }
+.rank-pt.is-key .rank-tag { top: 58px; font-weight: 700; color: var(--ink); }
+
+.omr { display: flex; flex-wrap: wrap; gap: 22px 40px; align-items: flex-start; }
+.omr-head { margin-bottom: 9px; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.omr-head b { font-weight: 600; color: var(--ink); }
+.omr-dots { display: grid; grid-template-columns: repeat(7, 12px); gap: 5px; }
+.omr-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--ink-2); }
+.omr-none { display: inline-block; padding: 1px 12px; border: 1.5px solid var(--accent); border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.7; }
+
+.loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 30px; margin: 0; padding: 0; list-style: none; }
+.loop li { position: relative; padding: 12px 12px 13px; border: 1px solid var(--axis); border-radius: 6px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.loop li b { display: block; margin-bottom: 3px; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.loop li + li::before { content: "\2192"; position: absolute; left: -23px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--ink-2); }
+.loop li.loop-start { border-color: var(--accent); border-width: 1.5px; }
+.loop-under { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 30px; }
+.loop-return { grid-column: 2 / 5; position: relative; height: 16px; margin: 8px calc((100% - 60px) / 6) 0; border: 1.5px solid var(--accent); border-top: 0; border-radius: 0 0 8px 8px; }
+.loop-return::before { content: ""; position: absolute; left: -5.75px; top: -7px; border: 5px solid transparent; border-top: 0; border-bottom: 7px solid var(--accent); }
+.fig .loop-back { grid-column: 2 / 5; margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.6; }
+
+/* 출처 목록 */
+.refs-section { margin-top: 88px; padding-top: 22px; border-top: 2px solid var(--ink); }
+.refs-section h2 { margin: 0 0 8px; font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 3.6vw, 30px); line-height: 1.42; }
+.refs-intro { margin: 0 0 22px; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+.refs { margin: 0; padding-left: 2.4em; font-size: 14.5px; line-height: 1.65; }
+.refs li { margin-bottom: 7px; padding: 2px 6px; border-radius: 3px; }
+.refs li::marker { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.refs li:target { background: var(--tint); }
+.ref-host { margin-left: 6px; font-size: 12.5px; color: var(--ink-2); }
+.backrefs { margin-left: 6px; white-space: nowrap; }
+.backrefs a { padding: 2px 3px; font-size: 12.5px; text-decoration: none; }
+.backrefs a:hover { text-decoration: underline; }
+
+.pop {
+  position: absolute;
+  z-index: 10;
+  max-width: min(380px, calc(100vw - 24px));
+  padding: 10px 13px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.pop[hidden] { display: none; }
+
+.colophon { margin: 72px 0 0; padding: 22px 0 64px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.colophon p { margin: 0; }
+
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: minmax(0, 720px); }
+  .grid > .col-main { grid-column: 1; }
+  .masthead { padding-top: 48px; }
+  .toc { grid-column: 1; grid-row: auto; position: static; max-height: none; margin: 0 0 44px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+  .toc li ol, .toc li.open ol { display: none; }
+  .toc a { border-left: 0; padding: 5px 0; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  .grid { padding-left: 18px; padding-right: 18px; }
+  .masthead { padding-top: 36px; padding-bottom: 32px; }
+  .brief-answer { font-size: 20px; }
+  .brief-list li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .fig { padding: 18px 16px 16px; }
+  .sm-grid { grid-template-columns: minmax(0, 1fr); }
+  .loop { grid-template-columns: minmax(0, 1fr); gap: 26px 0; }
+  .loop li + li::before { content: "\2193"; left: 50%; top: -24px; transform: translateX(-50%); }
+  .loop-under { display: block; }
+  .loop-return { display: none; }
+  .fig .loop-back { margin-top: 14px; text-align: left; }
+  .fig .loop-back::before { content: "\21BA  "; color: var(--accent-ink); }
+}
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .toc, .pop { display: none; }
+  .grid { display: block; padding: 0; }
+  .fig, .table-wrap { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead grid">
+  <div class="col-main">
+    <p class="eyebrow">해외 논문·칼럼 조사 보고서</p>
+    <h1>시험이 말문을 막고, 시선이 입을 닫는다</h1>
+    <p class="dek">한국인은 왜 영어 말하기를 가장 어려워하는가. 해외 학술지 논문과 해외 언론 칼럼, 국제 시험 통계가 내놓은 답을 한데 모았다.</p>
+    <ul class="meta">
+      <li>조사 기준일 <b>2026년 12월 7일</b></li>
+      <li>인용 출처 <b>110개</b></li>
+      <li>본문의 작은 숫자는 출처 번호다</li>
+    </ul>
+  </div>
+</header>
+
+<div class="grid">
+  <nav class="toc" aria-label="목차">
+    <p class="toc-title">목차</p>
+    <ol>
+<li><a href="#brief">핵심 요약</a></li>
+<li><a href="#overview">개요</a></li>
+<li><a href="#sec-1">국제 통계: 말하기만 처진다</a></li>
+<li><a href="#sec-2">논문 ① 제도: 말하기 없는 시험</a>
+<ol>
+<li><a href="#sec-2-1">듣기 17문항, 읽기 28문항, 말하기 0문항</a></li>
+<li><a href="#sec-2-2">4천만 달러짜리 NEAT의 폐기가 보여 준 맞물림</a></li>
+<li><a href="#sec-2-3">26년 동안 순위가 바뀌지 않은 장애물</a></li>
+<li><a href="#sec-2-4">돈은 시험을 따라가고, 말하기는 교실 밖 사적 경로로 밀려난다</a></li>
+</ol>
+</li>
+<li><a href="#sec-3">논문 ② 심리와 사회: 자신감과 시선</a>
+<ol>
+<li><a href="#sec-3-1">불안은 영어 과목이 아니라 &#39;남 앞에서 말하기&#39;에 붙어 있다</a></li>
+<li><a href="#sec-3-2">동기는 자신감을 거쳐야만 말이 된다: 경로계수 .83</a></li>
+<li><a href="#sec-3-3">원어민 앞의 &#39;주눅&#39;, 한국인 앞의 이중 구속</a></li>
+<li><a href="#sec-3-4">&#39;유교적 침묵&#39;론은 상황 요인 앞에서 힘을 잃는다</a></li>
+</ol>
+</li>
+<li><a href="#sec-4">논문 ③ 언어: 거리의 한계</a>
+<ol>
+<li><a href="#sec-4-1">한국어에 없는 소리 대립과 음절 구조가 발음의 고비를 만든다</a></li>
+<li><a href="#sec-4-2">강세가 없는 언어의 화자는 영어 강세를 덜 듣고 덜 쓴다</a></li>
+<li><a href="#sec-4-3">관사와 복수는 C2에서도 90%를 넘지 못한다</a></li>
+<li><a href="#sec-4-4">FSI 2,200시간과 &#39;대칭 가정&#39;의 한계</a></li>
+</ol>
+</li>
+<li><a href="#sec-5">해외 칼럼: 20여 년째 같은 진단</a>
+<ol>
+<li><a href="#sec-5-1">혀 수술에서 &#39;미친 수능&#39;까지, 소재만 바뀌었다</a></li>
+<li><a href="#sec-5-2">Huer의 문화론과 Stevens의 반박</a></li>
+<li><a href="#sec-5-3">Krashen과 Fouser는 통념의 처방과 전제를 각각 뒤집는다</a></li>
+<li><a href="#sec-5-4">논문과 칼럼을 나란히 놓으면</a></li>
+</ol>
+</li>
+<li><a href="#sec-6">결론</a></li>
+<li><a href="#refs">출처 목록</a></li>
+</ol>
+  </nav>
+
+  <main class="col-main">
+    <section class="brief" id="brief" aria-labelledby="brief-h">
+      <h2 id="brief-h">핵심 요약</h2>
+      <p class="brief-answer">해외 논문과 칼럼이 가장 일관되게 지목하는 원인은 <strong>말하기를 한 번도 직접 평가하지 않은 입시 제도</strong>와 그 위에서 자란 <strong>평가 불안</strong>이다. 한국어와 영어의 거리나 '국민성'은 말하기 격차만을 따로 설명하지 못한다.</p>
+      <ol class="brief-list">
+        <li>
+          <a class="brief-kicker" href="#sec-1">국제 통계</a>
+          <div>
+            <h3>영어 전반이 아니라 말하기만 처진다</h3>
+            <p>EF EPI 2026년판에서 한국은 117개국 중 50위로 일본과 중국을 앞선다. 그런데 기능별로는 읽기 543점에 말하기 456점이고, TOEFL iBT 2025도 읽기 22점에 말하기 20점이다.</p>
+          </div>
+        </li>
+        <li>
+          <a class="brief-kicker" href="#sec-2">해외 논문 ① 제도</a>
+          <div>
+            <h3>입시가 말하기를 한 번도 직접 재지 않았다</h3>
+            <p>수능 영어는 듣기 17문항과 읽기 28문항뿐이다. 말하기를 넣으려던 NEAT는 약 4천만 달러를 쓰고 폐기되었고, 조사에 응한 서울 교사 72명 중 80.6%가 폐지를 지지했다.</p>
+          </div>
+        </li>
+        <li>
+          <a class="brief-kicker" href="#sec-3">해외 논문 ② 심리와 사회</a>
+          <div>
+            <h3>동기는 높은데 자신감이 낮고, 한국인 앞에서 더 조용해진다</h3>
+            <p>말하려는 의지를 좌우한 것은 동기가 아니라 의사소통 자신감이었다(경로계수 .83). 원어민 앞에서는 주눅이, 다른 한국인 앞에서는 못하면 망신이고 잘하면 잘난 척이라는 이중 구속이 작동한다.</p>
+          </div>
+        </li>
+        <li>
+          <a class="brief-kicker" href="#sec-4">해외 논문 ③ 언어</a>
+          <div>
+            <h3>언어 거리는 실재하지만 말하기 격차만 따로 설명하지 못한다</h3>
+            <p>발음, 강세, 관사의 어려움은 실험으로 확인된다. 그러나 영어와의 거리가 같은 최대치로 분류되는 일본의 TOEFL 평균은 73점이고 한국은 86점이다.</p>
+          </div>
+        </li>
+        <li>
+          <a class="brief-kicker" href="#sec-5">해외 칼럼</a>
+          <div>
+            <h3>20여 년째 같은 진단, 갈리는 것은 문화냐 제도냐</h3>
+            <p>2002년 '혀 수술' 기사부터 2025년 수능 영어 보도까지 시험용 공부, 실수 공포, 쓸 일 없는 환경이라는 진단이 반복된다. 처방은 더 많은 말하기와 더 많은 읽기 입력으로 갈린다.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="brief-caveat">원인별 비중을 한 연구 안에서 직접 비교한 적은 없다. 위 판단은 근거의 일관성과 양에 따른 종합이고, 국제 통계는 모두 자발적 응시자 표본이다.</p>
+    </section>
+
+    <article class="report">
+<h2 id="overview">개요</h2>
+<p class="lead">해외 논문과 칼럼이 가장 일관되게 지목하는 원인은 한국어와 영어의 거리나 &#39;소심한 국민성&#39;이 아니라, <strong>고부담 시험이 말하기를 한 번도 직접 평가하지 않아 온 제도와 그 위에서 자라난 평가 불안</strong>이다. 수능 영어는 듣기 17문항과 읽기 28문항뿐이고, 말하기를 넣으려던 유일한 개혁인 NEAT는 약 4천만 달러를 쓰고 폐기되었으며, 교사 설문과 질적 연구는 중·고교 수업이 이 시험에 맞춰 말하기를 밀어낸다고 한결같이 보고한다.</p>
+<p>심리·사회언어학 논문은 그 결과가 개인에게 어떻게 나타나는지를 보여 준다. 한국 학습자는 동기가 높지만 그 동기는 &#39;의사소통 자신감&#39;을 거쳐야만 말하기로 이어지고(경로계수 .83), 원어민 앞에서는 &#39;주눅&#39;이, 다른 한국인 앞에서는 &quot;못하면 망신, 잘하면 잘난 척&quot;이라는 이중 구속이 입을 닫게 한다. 발음·강세·관사 같은 언어적 차이는 실험으로 확인된 실재하는 비용이지만, 같은 언어 거리로 분류되는 일본보다 한국의 점수가 훨씬 높다는 점에서 말하기 격차만을 따로 설명하지는 못한다.</p>
+<p>국제 시험 통계도 &quot;한국인은 영어를 못한다&quot;가 아니라 &quot;말하기만 뒤처진다&quot;는 그림을 그린다. 한국은 EF EPI에서 줄곧 &#39;보통(Moderate)&#39; 등급으로 일본·중국을 앞서지만, 말하기는 네 기능을 함께 재는 모든 시험에서 가장 약한 기능이다(EF 2026년판 읽기 543·말하기 456, TOEFL iBT 2025 읽기 22·말하기 20). 해외 칼럼은 2002년 &#39;혀 수술&#39; 기사부터 2025년 &#39;미친(insane) 수능 영어&#39; 보도까지 20여 년간 &quot;시험용 공부 → 실수 공포 → 쓸 일 없음&quot;이라는 같은 진단을 반복했고, 논쟁은 뿌리가 문화냐 제도냐, 처방이 더 많은 말하기냐 더 많은 읽기 입력이냐에서 갈린다. 다만 원인들의 상대적 비중을 직접 비교한 연구는 없고 모든 국제 통계는 자발적 응시자 표본이므로, &#39;가장 큰 이유&#39;라는 순위는 근거의 일관성과 양에 기반한 이 보고서의 종합 판단이다.</p>
+<aside class="note" aria-label="검증 수준 표기">
+<p><strong>검증 수준 표기 (조사 기준일 2026년 12월 7일).</strong> 논문 인용은 따로 표시가 없으면 조사 과정에서 원문 또는 출판사·ERIC·PubMed 초록을 직접 확인한 내용이다. 유료 논문은 대부분 초록 수준까지만 확인했다. 2차 문헌이나 검색 요약으로만 확인된 내용은 <span class="vtag">2차 출처</span>, 페이지를 열지 못한 기사는 <span class="vtag">원문 미확인</span>으로 표시했고, 그보다 약한 단서는 제외했다. 칼럼 인용문은 자동 페이지 판독으로 추출했으므로 재인용 전 원문 대조가 필요하다. &quot;조사자 집계&quot;라고 표시한 순위는 발행 기관의 표에서 조사자가 직접 센 근사치다.</p>
+</aside>
+<h2 id="sec-1"><span class="kicker">국제 통계</span>한국인의 영어는 &#39;보통&#39;인데 말하기만 처진다<span class="h-sub">읽기 543점, 말하기 456점</span></h2>
+<p>&quot;한국인은 영어를 못한다&quot;는 통념은 국제 데이터와 맞지 않는다. EF EPI에서 한국은 2019년판부터 2026년판까지 매번 &#39;Moderate(보통)&#39; 등급이었고, 2026년판에서는 <strong>117개국 중 50위</strong>(515점)로 중국(75위)과 일본(86위)을 앞섰다<sup class="cite"><a id="cite-1-1" href="#ref-1" data-ref="1" aria-label="출처 1: EF EPI 2026 report">1</a></sup>. TOEFL iBT 2025년 한국 평균 총점 86점은 전 세계 응시자 평균과 같고 일본(73점)보다 13점 높다<sup class="cite"><a id="cite-2-1" href="#ref-2" data-ref="2" aria-label="출처 2: ETS, TOEFL iBT Test and Score Data Summary 2025">2</a></sup>. TOEIC Listening &amp; Reading 2024년 평균 678점은 발표 대상 39개국 중 15위로 일본(564점)과 중국(561점)을 크게 웃돌고<sup class="cite"><a id="cite-3-1" href="#ref-3" data-ref="3" aria-label="출처 3: ETS/IIBC, 2024 Report on Test Takers Worldwide: TOEIC L&amp;R">3</a></sup>, 말하기 전용 시험인 TOEIC Speaking에서도 한국(128점)은 일본(117점)과 중국(120점)보다 높다<sup class="cite"><a id="cite-4-1" href="#ref-4" data-ref="4" aria-label="출처 4: ETS/IIBC, TOEIC Speaking &amp; Writing 2024">4</a></sup>.</p>
+<p>그러나 기능별로 쪼개면 그림이 달라진다. 네 기능을 한 척도로 재는 EF EPI, TOEFL, IELTS 모두에서 말하기가 한국인의 최저 기능이고, 말하기와 쓰기만 따로 보는 TOEIC Speaking &amp; Writing에서도 말하기(128점)가 쓰기(150점)보다 낮다. TOEIC의 L&amp;R과 S&amp;W는 척도와 응시 집단이 다른 별개 시험이므로 서로 직접 비교할 수 없다.</p>
+<div class="table-wrap"><table class="t-stats">
+<thead>
+<tr>
+<th>시험 (기준 연도, 척도)</th>
+<th>읽기</th>
+<th>듣기</th>
+<th>쓰기</th>
+<th>말하기</th>
+<th>종합·비교</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EF EPI 2026년판 (2025년 응시, 800점)</td>
+<td>543</td>
+<td>504</td>
+<td>481</td>
+<td><strong>456</strong></td>
+<td>종합 515, 117개국 중 50위</td>
+</tr>
+<tr>
+<td>TOEFL iBT 2025 (영역당 30점)</td>
+<td>22</td>
+<td>22</td>
+<td>22</td>
+<td><strong>20</strong></td>
+<td>총점 86 (세계 평균 86, 일본 73)</td>
+</tr>
+<tr>
+<td>IELTS Academic 2024–2025 (9.0 밴드)</td>
+<td>6.53</td>
+<td>6.51</td>
+<td>5.95</td>
+<td><strong>5.87</strong></td>
+<td>종합 6.28, 말하기 40개 국적 중 35위 <span class="vtag">조사자 집계</span></td>
+</tr>
+<tr>
+<td>TOEIC 2024 (L&amp;R 각 495점, S·W 각 200점)</td>
+<td>303</td>
+<td>375</td>
+<td>150</td>
+<td><strong>128</strong></td>
+<td>L&amp;R 678점 39개국 중 15위, Speaking 19개국 중 공동 10위 <span class="vtag">조사자 집계</span></td>
+</tr>
+</tbody></table></div>
+<p class="source-line">출처: <a href="https://www.ef.com/epi/regions/asia/south-korea/" target="_blank" rel="noopener">EF EPI South Korea</a>, <a href="https://www.ets.org/pdfs/toefl/toefl-ibt-test-score-data-summary-2025.pdf" target="_blank" rel="noopener">ETS TOEFL 2025</a>, <a href="https://ielts.org/cdn/ielts-downloadable-assets/ielts-research/ielts-research-data/ielts-test-taker-performance-data-2024-2025.xlsx" target="_blank" rel="noopener">IELTS test taker performance data 2024–2025</a>, <a href="https://www.iibc-global.org/hubfs/library/default/toeic/official_data/pdf/Worldwide2024.pdf?hsLang=ja" target="_blank" rel="noopener">ETS/IIBC TOEIC L&amp;R 2024</a>, <a href="https://www.iibc-global.org/hubfs/library/default/toeic/official_data/pdf/Worldwide2024_SW.pdf?hsLang=ja" target="_blank" rel="noopener">ETS/IIBC TOEIC S&amp;W 2024</a>.</p>
+<figure class="fig" id="fig-skills">
+  <figcaption>
+    <strong>네 기능을 한 척도로 재는 세 시험 모두 말하기가 가장 낮다</strong>
+    <span>한국 응시자 평균 점수. 막대 길이는 각 시험 만점 대비 비율이다.</span>
+  </figcaption>
+  <div class="sm-grid">
+    <div class="sm">
+      <h4>EF EPI 2026년판 <small>800점 만점</small></h4>
+      <div class="bar-row" title="EF EPI 읽기 543점 (800점 만점)"><span class="bar-label">읽기</span><span class="bar-track"><span class="bar" style="--v:.679"></span><span class="bar-val">543</span></span></div>
+      <div class="bar-row" title="EF EPI 듣기 504점 (800점 만점)"><span class="bar-label">듣기</span><span class="bar-track"><span class="bar" style="--v:.630"></span><span class="bar-val">504</span></span></div>
+      <div class="bar-row" title="EF EPI 쓰기 481점 (800점 만점)"><span class="bar-label">쓰기</span><span class="bar-track"><span class="bar" style="--v:.601"></span><span class="bar-val">481</span></span></div>
+      <div class="bar-row is-key" title="EF EPI 말하기 456점 (800점 만점)"><span class="bar-label">말하기</span><span class="bar-track"><span class="bar" style="--v:.570"></span><span class="bar-val">456</span></span></div>
+    </div>
+    <div class="sm">
+      <h4>TOEFL iBT 2025 <small>영역당 30점 만점</small></h4>
+      <div class="bar-row" title="TOEFL iBT 읽기 22점 (30점 만점)"><span class="bar-label">읽기</span><span class="bar-track"><span class="bar" style="--v:.733"></span><span class="bar-val">22</span></span></div>
+      <div class="bar-row" title="TOEFL iBT 듣기 22점 (30점 만점)"><span class="bar-label">듣기</span><span class="bar-track"><span class="bar" style="--v:.733"></span><span class="bar-val">22</span></span></div>
+      <div class="bar-row" title="TOEFL iBT 쓰기 22점 (30점 만점)"><span class="bar-label">쓰기</span><span class="bar-track"><span class="bar" style="--v:.733"></span><span class="bar-val">22</span></span></div>
+      <div class="bar-row is-key" title="TOEFL iBT 말하기 20점 (30점 만점)"><span class="bar-label">말하기</span><span class="bar-track"><span class="bar" style="--v:.667"></span><span class="bar-val">20</span></span></div>
+    </div>
+    <div class="sm">
+      <h4>IELTS Academic 2024–2025 <small>9.0 밴드 만점</small></h4>
+      <div class="bar-row" title="IELTS Academic 읽기 6.53 (9.0 만점)"><span class="bar-label">읽기</span><span class="bar-track"><span class="bar" style="--v:.726"></span><span class="bar-val">6.53</span></span></div>
+      <div class="bar-row" title="IELTS Academic 듣기 6.51 (9.0 만점)"><span class="bar-label">듣기</span><span class="bar-track"><span class="bar" style="--v:.723"></span><span class="bar-val">6.51</span></span></div>
+      <div class="bar-row" title="IELTS Academic 쓰기 5.95 (9.0 만점)"><span class="bar-label">쓰기</span><span class="bar-track"><span class="bar" style="--v:.661"></span><span class="bar-val">5.95</span></span></div>
+      <div class="bar-row is-key" title="IELTS Academic 말하기 5.87 (9.0 만점)"><span class="bar-label">말하기</span><span class="bar-track"><span class="bar" style="--v:.652"></span><span class="bar-val">5.87</span></span></div>
+    </div>
+  </div>
+  <p class="fig-note">TOEIC은 L&amp;R과 S&amp;W가 척도와 응시 집단이 다른 별개 시험이어서 뺐다. 수치는 위 표와 같다.</p>
+</figure>
+
+<p>격차는 점수로는 작고 순위로는 크다. TOEFL에서 한국의 말하기 평균(20점)은 읽기·듣기(22점)보다 2점 낮을 뿐이지만, 나라별 평균이 19–24점 사이에 몰려 있어 순위로 바꾸면 읽기는 약 43위, 말하기는 <strong>약 107위</strong>(165개국, 동점 다수, 조사자 집계)로 벌어진다. 한국의 한 시험 준비 업체는 2024년 ETS 자료에서 한국 말하기를 168개국 중 124위로 분석했다<sup class="cite"><a id="cite-5-1" href="#ref-5" data-ref="5" aria-label="출처 5: Asia Business Daily, 13 Oct 2025">5</a></sup>. 대면 인터뷰 방식인 IELTS에서는 격차가 더 선명하다. 한국 응시자는 듣기에서 40개 국적 중 18위지만 말하기는 35위이고 <span class="vtag">조사자 집계</span>, 말하기가 듣기·읽기 평균보다 약 0.65밴드 낮다. 추세도 같은 방향이다. TOEFL 총점은 2019년 83점에서 2025년 86점으로, 쓰기는 20점에서 22점으로 올랐지만 <strong>말하기는 2021–2022년 21점으로 올랐다가 2023년부터 다시 20점에 머물러 있다</strong><sup class="cite"><a id="cite-6-1" href="#ref-6" data-ref="6" aria-label="출처 6: ETS TOEFL 2019">6</a><span class="cite-sep">,</span><a id="cite-7-1" href="#ref-7" data-ref="7" aria-label="출처 7: ETS TOEFL 2021">7</a><span class="cite-sep">,</span><a id="cite-8-1" href="#ref-8" data-ref="8" aria-label="출처 8: ETS TOEFL 2023">8</a><span class="cite-sep">,</span><a id="cite-2-2" href="#ref-2" data-ref="2" aria-label="출처 2: ETS TOEFL 2025">2</a></sup>. EF EPI 순위는 2020년판 100개국 중 32위(545점)에서 2026년판 50위(515점)로 내려왔다<sup class="cite"><a id="cite-9-1" href="#ref-9" data-ref="9" aria-label="출처 9: EF EPI 2020 report">9</a></sup>.</p>
+<figure class="fig" id="fig-rank">
+  <figcaption>
+    <strong>점수 차이는 작아도 순위는 멀리 벌어진다</strong>
+    <span>한국의 영역별 순위. 선의 왼쪽 끝이 1위다.</span>
+  </figcaption>
+  <div class="rank">
+    <h4>TOEFL iBT 2025 <small>165개국 가운데</small></h4>
+    <div class="rank-plot" role="img" aria-label="TOEFL iBT 2025: 한국의 읽기는 165개국 중 약 43위, 말하기는 약 107위">
+      <div class="rank-line"></div>
+      <span class="rank-end rank-end-l">1위</span>
+      <span class="rank-end rank-end-r">165위</span>
+      <div class="rank-pt" style="--p:.256" title="읽기 약 43위 (165개국)"><span class="rank-tag">읽기 약 43위</span><i></i></div>
+      <div class="rank-pt is-key" style="--p:.646" title="말하기 약 107위 (165개국)"><span class="rank-tag">말하기 약 107위</span><i></i></div>
+    </div>
+  </div>
+  <div class="rank">
+    <h4>IELTS Academic 2024–2025 <small>40개 국적 가운데</small></h4>
+    <div class="rank-plot" role="img" aria-label="IELTS Academic 2024–2025: 한국의 듣기는 40개 국적 중 18위, 말하기는 35위">
+      <div class="rank-line"></div>
+      <span class="rank-end rank-end-l">1위</span>
+      <span class="rank-end rank-end-r">40위</span>
+      <div class="rank-pt" style="--p:.436" title="듣기 18위 (40개 국적)"><span class="rank-tag">듣기 18위</span><i></i></div>
+      <div class="rank-pt is-key" style="--p:.872" title="말하기 35위 (40개 국적)"><span class="rank-tag">말하기 35위</span><i></i></div>
+    </div>
+  </div>
+  <p class="fig-note">순위는 발행 기관의 표에서 조사자가 직접 센 근사치이고 동점이 많다. ETS는 TOEFL 점수로 국가 순위를 매기는 관행을 지지하지 않는다고 밝힌다.</p>
+</figure>
+
+<p>이 숫자를 읽을 때 세 가지를 함께 봐야 한다. 첫째, 읽기보다 말하기가 약한 것은 한국만의 현상이 아니다. EF는 <q lang="en">Speaking is the weakest English skill in a majority of countries and has the lowest worldwide average score</q><span class="tr">(말하기는 대다수 국가에서 가장 약한 영어 기능이며 세계 평균 점수도 가장 낮다)</span>라고 썼고<sup class="cite"><a id="cite-10-1" href="#ref-10" data-ref="10" aria-label="출처 10: EF EPI 2025 report">10</a></sup>, 5위인 네덜란드의 읽기-말하기 격차(140점)는 한국(87점)보다 크다<sup class="cite"><a id="cite-11-1" href="#ref-11" data-ref="11" aria-label="출처 11: EF EPI Netherlands">11</a></sup>. 다만 동아시아 안에서는 한국의 격차가 일본(50점), 중국(53점), 베트남(30점)보다 넓다<sup class="cite"><a id="cite-12-1" href="#ref-12" data-ref="12" aria-label="출처 12: EF Japan">12</a><span class="cite-sep">,</span><a id="cite-13-1" href="#ref-13" data-ref="13" aria-label="출처 13: EF China">13</a><span class="cite-sep">,</span><a id="cite-14-1" href="#ref-14" data-ref="14" aria-label="출처 14: EF Vietnam">14</a></sup>. 둘째, 모든 자료가 자발적 응시자 표본이다. EF는 스스로 <q lang="en">The test-taking population represented in this Index is self-selected and not guaranteed to be representative</q><span class="tr">(이 지수의 응시 집단은 자기 선택 표본이며 대표성이 보장되지 않는다)</span>라고 밝히고, ETS는 TOEFL 점수로 국가 순위를 매기는 관행을 <q lang="en">does not endorse</q><span class="tr">(지지하지 않는다)</span>라고 못 박는다<sup class="cite"><a id="cite-1-2" href="#ref-1" data-ref="1" aria-label="출처 1: EF EPI 2026 report">1</a><span class="cite-sep">,</span><a id="cite-15-1" href="#ref-15" data-ref="15" aria-label="출처 15: ETS TOEFL 2024">15</a></sup>. 셋째, EF의 한국 말하기 점수가 한 해 만에 489점에서 456점으로 떨어진 시기는 말하기 영역 응시 비율이 20% 미만에서 약 40%로 늘어난 시기와 겹치므로, 실력 하락으로 단정할 수 없다<sup class="cite"><a id="cite-16-1" href="#ref-16" data-ref="16" aria-label="출처 16: EF 2025 South Korea fact sheet">16</a><span class="cite-sep">,</span><a id="cite-10-2" href="#ref-10" data-ref="10" aria-label="출처 10: EF EPI 2025 report">10</a><span class="cite-sep">,</span><a id="cite-1-3" href="#ref-1" data-ref="1" aria-label="출처 1: EF EPI 2026 report">1</a></sup>.</p>
+<p>정말 설명이 필요한 것은 투입과 산출의 불균형이다. 2024년 초·중·고 사교육비는 사상 최대인 <strong>29.2조 원</strong>이었고<sup class="cite"><a id="cite-17-1" href="#ref-17" data-ref="17" aria-label="출처 17: Korea Times, 13 Mar 2025">17</a></sup>, 2025년 참여 학생 1인당 월 지출은 영어가 28만 1천 원으로 전 과목 중 가장 높았다<sup class="cite"><a id="cite-18-1" href="#ref-18" data-ref="18" aria-label="출처 18: Korea JoongAng Daily, 12 Mar 2026">18</a></sup>. 한국인 TOEIC 응시자의 67%는 영어를 10년 넘게 공부했지만, 39%는 일상에서 영어를 쓰는 시간이 1–10%뿐이라고 답했다<sup class="cite"><a id="cite-19-1" href="#ref-19" data-ref="19" aria-label="출처 19: ETS, 2025 Report on Test Takers Worldwide: TOEIC L&amp;R">19</a></sup>. 한국은 입시가 보상하는 기능(읽기, 다음으로 듣기)에서 가장 잘하고, 입시가 한 번도 직접 재지 않은 기능에서 가장 못한다. 아래 세 갈래의 논문은 이 모양이 왜 생기는지를 각기 다른 층위에서 설명한다.</p>
+<h2 id="sec-2"><span class="kicker">해외 논문 ① 제도</span>말하기를 재지 않는 시험이 교실에서 말하기를 밀어냈다</h2>
+<h3 id="sec-2-1">듣기 17문항, 읽기 28문항, 말하기 0문항</h3>
+<p>2026년 11월 19일 치러진 수능 영어는 듣기 17문항과 읽기 28문항의 기존 구조를 유지했고, 말하기와 쓰기는 객관식 &#39;간접 말하기·간접 쓰기&#39; 문항으로만 다뤄진다<sup class="cite"><a id="cite-20-1" href="#ref-20" data-ref="20" aria-label="출처 20: Herald Business, 19 Nov 2026">20</a></sup>. 학술 문헌의 서술도 같다. <q lang="en">The existing English subject test within the College Scholastic Ability Test (CSAT) only assessed listening and reading skills</q><span class="tr">(기존 수능 영어 영역은 듣기와 읽기 능력만 평가했다)</span><sup class="cite"><a id="cite-21-1" href="#ref-21" data-ref="21" aria-label="출처 21: Shin 2019, Language Testing in Asia 9:4">21</a></sup>.</p>
+<figure class="fig" id="fig-omr">
+  <figcaption>
+    <strong>수능 영어 45문항에 말하기 문항은 없다</strong>
+    <span>2026년 11월 19일 시행 시험 기준. 점 하나가 한 문항이다.</span>
+  </figcaption>
+  <div class="omr" role="img" aria-label="수능 영어 45문항: 듣기 17문항, 읽기 28문항, 말하기 0문항">
+    <div class="omr-group">
+      <div class="omr-head"><b>듣기</b> 17문항</div>
+      <div class="omr-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="omr-group">
+      <div class="omr-head"><b>읽기</b> 28문항</div>
+      <div class="omr-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="omr-group">
+      <div class="omr-head"><b>말하기</b> 0문항</div>
+      <span class="omr-none">문항 없음</span>
+    </div>
+  </div>
+  <p class="fig-note">말하기와 쓰기는 객관식 '간접 말하기·간접 쓰기' 문항으로만 다뤄진다.</p>
+</figure>
+
+<p>이 시험이 수업을 끌고 간다는 환류효과(washback) 근거는 방법이 서로 다른 연구들에서 반복된다. Choi (2008, <em>Language Testing</em>)의 이해관계자 조사에서 응답자 다수는 <q lang="en">the mismatch between test scores and English proficiency and the failure of multiple-choice EFL test preparation to induce productive English skills</q><span class="tr">(시험 점수와 영어 실력의 불일치, 그리고 객관식 시험 대비가 산출 기능을 길러 주지 못한다는 점)</span>를 부정적으로 평가했다<sup class="cite"><a id="cite-22-1" href="#ref-22" data-ref="22" aria-label="출처 22: Choi 2008">22</a></sup>. 서울 중·고교 영어 교사 52명을 조사한 Yoon &amp; Yoo (2019, <em>Journal of Asia TEFL</em>)는 입시 중심 체제에서 <q lang="en">both teachers and students do not feel it necessary to take advantage of CLT</q><span class="tr">(교사도 학생도 의사소통 중심 교수법을 활용할 필요를 느끼지 않는다)</span>고 보고하고, 이것이 <q lang="en">many Korean students&#39; inability to communicate effectively in English</q><span class="tr">(많은 한국 학생이 영어로 효과적으로 소통하지 못하는 상태)</span>로 이어진다고 결론 내렸다<sup class="cite"><a id="cite-23-1" href="#ref-23" data-ref="23" aria-label="출처 23: Yoon &amp; Yoo 2019">23</a></sup>. 서울 고3 학생 3명을 대학 회화 수업에 초대한 소규모 질적 연구에서는 아무도 회화 수업을 받아 본 적이 없었고, 한 학생은 <q lang="en">we just focus on CSAT English after entering third year. Even though we have a textbook ... we do not study with it and always do practice exercises from EBS</q><span class="tr">(3학년이 되면 수능 영어에만 집중해요. 교과서가 있어도 그걸로 공부하지 않고 늘 EBS 문제만 풉니다)</span>라고 말했다<sup class="cite"><a id="cite-24-1" href="#ref-24" data-ref="24" aria-label="출처 24: Manning &amp; Song 2021, HLT Magazine">24</a></sup>. 교육부도 2014년 절대평가를 발표하며 같은 진단을 내놓았다. <q lang="en">Teachers have also offered lectures focused on raising CSAT scores rather than really improving students&#39; English ability</q><span class="tr">(교사들도 학생의 실제 영어 능력 향상보다 수능 점수를 올리는 데 초점을 둔 수업을 해 왔다)</span><sup class="cite"><a id="cite-25-1" href="#ref-25" data-ref="25" aria-label="출처 25: Korea Times, 25 Dec 2014">25</a></sup>.</p>
+<p>이 근거의 한계는 분명하다. 모두 교사·학생의 인식 조사이거나 질적 서술이고, 시험 변화 전후로 수업 시간 배분이나 말하기 실력을 직접 측정한 연구는 국제 학술지에서 찾지 못했다.</p>
+<h3 id="sec-2-2">4천만 달러짜리 NEAT의 폐기가 보여 준 맞물림</h3>
+<p>정부는 문제를 몰랐던 것이 아니다. 2006년 수능과 교육과정이 말하기·쓰기를 길러 내지 못한다는 인식에서 자체 4기능 시험 개발 논의가 시작되었고, NEAT(국가영어능력평가시험)는 2012년 시행되어 2016년까지 수능 영어를 완전히 대체할 계획이었다. 그러나 2013년 8월 대체 계획이 철회되고 2014년 1월 시행 중단이 발표되었다<sup class="cite"><a id="cite-26-1" href="#ref-26" data-ref="26" aria-label="출처 26: Kim &amp; Isaacs, UCL Discovery">26</a></sup>. 약 6년간 개발비는 <strong>4천만 달러</strong>였고 <q lang="en">almost 70,000 candidates had prepared for the test in vain</q><span class="tr">(약 7만 명의 응시자가 헛되이 시험을 준비했다)</span><sup class="cite"><a id="cite-27-1" href="#ref-27" data-ref="27" aria-label="출처 27: Shin &amp; Cho 2020, Language Testing in Asia 10:5">27</a></sup>.</p>
+<p>Kim &amp; Isaacs가 서울 중·고교 영어 교사 72명을 조사한 연구는 이 실패의 구조를 보여 준다. 교사의 76.4%가 말하기·쓰기를 시험에 넣는 것 자체는 긍정적으로 보았지만 <strong>80.6%가 폐지를 지지</strong>했다. 이유는 채점 문제, <q lang="en">the realistic conditions of school education</q><span class="tr">(학교 교육의 현실적 여건)</span>, 인프라 부족이었다. 폐지 이후 수업을 묻는 개방형 문항에 답한 26명 중 11명은 말하기·쓰기 시간을 줄이겠다고 답했다. 영어로 수업하고 주 1회 작문 시간을 배정해 본 한 고교 교사는 <q lang="en">This made me resume my old teaching style</q><span class="tr">(결국 예전 수업 방식으로 돌아갔다)</span>라고 썼다<sup class="cite"><a id="cite-26-2" href="#ref-26" data-ref="26" aria-label="출처 26: Kim &amp; Isaacs, UCL Discovery">26</a></sup>. 학원 관계자들은 2008년 신문 보도에서 <q lang="en">the current public schools cannot handle English speaking and writing</q><span class="tr">(지금의 공립학교는 영어 말하기와 쓰기를 감당할 수 없다)</span>라고 말했고<sup class="cite"><a id="cite-21-2" href="#ref-21" data-ref="21" aria-label="출처 21: Shin 2019">21</a></sup>, Lee &amp; Lee (2016)는 NEAT가 오히려 &#39;영어 격차&#39;를 심화했다고 평가했다<sup class="cite"><a id="cite-28-1" href="#ref-28" data-ref="28" aria-label="출처 28: Lee &amp; Lee 2016, The Asia-Pacific Education Researcher">28</a></sup>. 시험을 바꾸려면 학교가 말하기를 가르칠 수 있어야 하고, 학교가 말하기를 가르치려면 시험이 바뀌어야 한다. 두 조건이 서로를 묶고 있다.</p>
+<p>같은 비대칭이 정책사 전체에 반복된다. 1997년 초등 영어, 2000–01년 영어로 하는 영어 수업(TEE), 1995–96년 원어민 교사 사업(EPIK), 2004년 영어마을, 2018학년도 수능 절대평가까지 &#39;입력&#39; 쪽 정책은 계속 추가되었지만 &#39;출력&#39; 쪽 유인인 입시는 그대로였다<sup class="cite"><a id="cite-29-1" href="#ref-29" data-ref="29" aria-label="출처 29: Kwon 2009/10, Ritsumeikan Studies in Language and Culture">29</a></sup>. 평가 결과도 말하기 향상을 입증하지 못한다. 초등 영어 도입 효과로 보고된 GTEC 40점 상승은 말하기 영역이 없는 시험에서 나왔고(연구 책임자 Kwon이 요약한 내용 기준)<sup class="cite"><a id="cite-29-2" href="#ref-29" data-ref="29" aria-label="출처 29: Kwon 2009/10">29</a></sup>, 영어마을은 32곳이 세워졌으나 파주 캠프는 3년간 104억 원 적자를 냈으며<sup class="cite"><a id="cite-30-1" href="#ref-30" data-ref="30" aria-label="출처 30: Korea Times, 6 Sep 2012">30</a></sup>, 원어민 교사가 있는 학교 비율은 2011년 85.7%에서 2015년 59.2%로 줄었다<sup class="cite"><a id="cite-31-1" href="#ref-31" data-ref="31" aria-label="출처 31: Korea Times, 2 Sep 2015">31</a></sup>. 절대평가 이후 일반고 학생의 영어 사교육 참여율은 2016년 35.4%에서 2024년 48.8%로 오히려 올랐다(한국어 논문을 소개한 언론 보도 기준)<sup class="cite"><a id="cite-32-1" href="#ref-32" data-ref="32" aria-label="출처 32: Seoul Economic Daily, 5 Jul 2026">32</a></sup>.</p>
+<h3 id="sec-2-3">26년 동안 순위가 바뀌지 않은 장애물</h3>
+<p>의사소통 중심 교수법(CLT)이 왜 한국 교실에 뿌리내리지 못하는가에 대한 고전은 Li (1998, <em>TESOL Quarterly</em>)다. 초록은 한국 중등 교사들이 겪는 어려움의 근원이 한국과 서구의 교육 이론 차이에 있다고 요약한다<sup class="cite"><a id="cite-33-1" href="#ref-33" data-ref="33" aria-label="출처 33: Li 1998">33</a></sup>. 참여 교사 18명 전원이 자신의 영어 구사력 부족을 최대 장애로 꼽았다는 수치는 2차 출처로만 확인했다<sup class="cite"><a id="cite-34-1" href="#ref-34" data-ref="34" aria-label="출처 34: Park, HLT Magazine">34</a></sup>. 중요한 것은 이후의 추적이다. Jeon &amp; Yin (2022, <em>Journal of Asia TEFL</em>)은 교사 36명을 대상으로 한 3회차 델파이 조사에서 <q lang="en">the issues that had stayed in the top ranking have remained the same</q><span class="tr">(상위권에 있던 쟁점들은 그대로였다)</span>라고 결론 내렸다. CLT 도입 26년 뒤의 결과다<sup class="cite"><a id="cite-35-1" href="#ref-35" data-ref="35" aria-label="출처 35: Jeon &amp; Yin 2022">35</a></sup>.</p>
+<p>교사 개인의 실력이 문제의 전부도 아니다. Shin (2012, <em>TESOL Quarterly</em>)은 영어가 유창한 신임 교사조차 결국 한국어로 수업하게 되며, 그 선택이 <q lang="en">institutional constraints, school culture, and norms surrounding the teaching and learning of English, rather than the teacher&#39;s individual capabilities</q><span class="tr">(교사 개인의 역량이 아니라 제도적 제약, 학교 문화, 영어 교수·학습을 둘러싼 규범)</span>에 좌우된다고 밝혔다<sup class="cite"><a id="cite-36-1" href="#ref-36" data-ref="36" aria-label="출처 36: Shin 2012">36</a></sup>. Butler (2004, <em>TESOL Quarterly</em>)에서 한국·대만·일본 초등 교사들은 자신의 말하기·쓰기를 듣기·읽기보다 약하다고 평가했고, 수업에 필요한 수준과의 격차는 산출 영역에서 가장 컸다<sup class="cite"><a id="cite-37-1" href="#ref-37" data-ref="37" aria-label="출처 37: Butler 2004">37</a></sup>. 여기에 원어민 수준이라는 기준이 자신감을 깎는다. Garton (2014)이 인용한 Shim &amp; Baik (2003)의 진단은 이렇다. <q lang="en">The greatest obstacle for English teachers in Korea is not in their lack of English proficiency but in their belief that an English teacher has to speak English at the native-speaker level in order to conduct a class in English</q><span class="tr">(한국 영어 교사의 최대 장애는 영어 실력 부족이 아니라, 영어로 수업하려면 원어민 수준으로 말해야 한다는 믿음이다)</span><sup class="cite"><a id="cite-38-1" href="#ref-38" data-ref="38" aria-label="출처 38: Garton 2014, Current Issues in Language Planning">38</a></sup>.</p>
+<p>학급 규모는 산술적으로 말할 기회를 없앤다. Leeds 대학 박사 논문에서 한 교생은 41명 학급을 보고 이렇게 계산했다. <q lang="en">if I can let 5 students talk in each lesson, then I have to teach that class at least 8 times to make all the students speak at least once, and it takes three weeks</q><span class="tr">(한 시간에 5명에게 말을 시킬 수 있다면 모든 학생이 한 번씩 말하게 하려면 최소 8번 수업해야 하고, 3주가 걸린다)</span><sup class="cite"><a id="cite-39-1" href="#ref-39" data-ref="39" aria-label="출처 39: Jang 2018, PhD thesis, University of Leeds">39</a></sup>. 흥미로운 대조는 초등학교다. Garton (2014)의 초등 교사 125명 조사에서 게임(91.9%)과 역할극(50.0%)은 자주 쓰이고 번역 연습은 65.9%가 거의 하지 않았다. 말하기 기회는 입시가 가까워질수록 줄어든다는 뜻이다. 영어에 대한 자신감 평균이 중1의 3.31에서 고2–3의 2.64로 떨어진다는 2006년 전국 조사(Kwon이 재수록한 표 기준)가 이 곡선과 맞물린다<sup class="cite"><a id="cite-29-3" href="#ref-29" data-ref="29" aria-label="출처 29: Kwon 2009/10">29</a></sup>.</p>
+<h3 id="sec-2-4">돈은 시험을 따라가고, 말하기는 교실 밖 사적 경로로 밀려난다</h3>
+<p>막대한 사교육비와 약한 말하기는 모순이 아니다. 무엇을 사는지가 다를 뿐이다. Kim (2015, <em>Working Papers in Educational Linguistics</em>)은 사교육이 <q lang="en">the mismatch between the agenda of the curriculum and the English assessment tool</q><span class="tr">(교육과정의 목표와 영어 평가 도구 사이의 불일치)</span>에서 동력을 얻는다고 분석했고<sup class="cite"><a id="cite-40-1" href="#ref-40" data-ref="40" aria-label="출처 40: Kim 2015">40</a></sup>, Park (2011, <em>International Journal of Bilingual Education and Bilingualism</em>)은 기업 채용의 영어 시험이 <q lang="en">constantly upgrading the criteria for &#39;good English&#39;</q><span class="tr">(&#39;좋은 영어&#39;의 기준을 끊임없이 끌어올려)</span> 영어의 약속이 계속 유예된다고 썼다<sup class="cite"><a id="cite-41-1" href="#ref-41" data-ref="41" aria-label="출처 41: Park 2011">41</a></sup>. Piller &amp; Cho (2013, <em>Language in Society</em>)는 1997–98년 외환위기 이후 경쟁이 영어를 특권화하는 시험·평가·서열 장치를 통해 구조화되었다고 본다<sup class="cite"><a id="cite-42-1" href="#ref-42" data-ref="42" aria-label="출처 42: Piller &amp; Cho 2013">42</a></sup>.</p>
+<p>학교 밖 환경도 말할 이유를 주지 않는다. Jang (2018)은 <q lang="en">there is still limited exposure to English as there is no real need to communicate in English outside the classroom in Korea</q><span class="tr">(한국에서는 교실 밖에서 영어로 소통할 실제 필요가 없어 영어 노출이 여전히 제한적이다)</span>라고 쓰고, 말하기 능력은 대개 학교 밖 사교육으로 길러진다고 정리한다<sup class="cite"><a id="cite-39-2" href="#ref-39" data-ref="39" aria-label="출처 39: Jang 2018">39</a></sup>. 그 경로는 비싸다. 영어 유치원은 2024년 월평균 154만 원이었고<sup class="cite"><a id="cite-17-2" href="#ref-17" data-ref="17" aria-label="출처 17: Korea Times, 13 Mar 2025">17</a></sup>, Jeon (2012)은 몰입 교육이 부유층과 저소득층 자녀 사이의 &#39;영어 격차&#39;를 유지·강화한다고 결론 내렸다<sup class="cite"><a id="cite-43-1" href="#ref-43" data-ref="43" aria-label="출처 43: Jeon 2012, Journal of Multilingual and Multicultural Development">43</a></sup>. 말하기는 공교육의 산출물이 아니라 가계 소득의 산출물이 된다.</p>
+<h2 id="sec-3"><span class="kicker">해외 논문 ② 심리와 사회</span>동기는 넘치는데 자신감이 없고, 한국인 앞에서 더 조용해진다</h2>
+<h3 id="sec-3-1">불안은 영어 과목이 아니라 &#39;남 앞에서 말하기&#39;에 붙어 있다</h3>
+<p>한국 학습자의 불안이 구두 상황에 집중된다는 가장 깔끔한 근거는 Kim (2009, <em>Foreign Language Annals</em>)이다. 영어 독해 수업과 회화 수업을 함께 듣는 한국 대학생 59명은 같은 사람인데도 <q lang="en">higher levels of anxiety in the conversation course than in the reading course</q><span class="tr">(독해 수업보다 회화 수업에서 더 높은 불안)</span>를 보고했다<sup class="cite"><a id="cite-44-1" href="#ref-44" data-ref="44" aria-label="출처 44: Kim 2009">44</a></sup>. Truitt (1995)의 연세대 학생 204명 조사에서는 <strong>41%가 <q lang="en">I feel timid speaking English with other people</q></strong><span class="tr">(다른 사람과 영어로 말할 때 소심해진다)</span>에 동의했고, 60%는 읽기·쓰기가 말하기·듣기보다 쉽다고 답했다. 눈여겨볼 것은 믿음과 행동의 간극이다. 93%가 &quot;정확히 말할 수 있을 때까지는 영어로 말하지 말아야 한다&quot;는 문항에 반대했는데도 실제로는 위축된다. 저자의 표현으로 학생들은 <q lang="en">it is okay to make mistakes, but they feel timid and uncomfortable speaking English</q><span class="tr">(실수해도 괜찮다고 믿지만 영어로 말할 때는 소심하고 불편해한다)</span><sup class="cite"><a id="cite-45-1" href="#ref-45" data-ref="45" aria-label="출처 45: Truitt 1995, ERIC ED416703">45</a></sup>. 장벽은 의식적인 완벽주의 신념이 아니라 정서적·사회적인 것이다.</p>
+<p>국제 비교에서도 방향은 같다. 호주의 대학 예비과정 학습자 275명을 조사한 Woodrow (2006, <em>RELC Journal</em>)는 말하기 불안이 구두 성취의 유의한 예측 변수였고 <q lang="en">the most frequent source of anxiety was interacting with native speakers</q><span class="tr">(가장 빈번한 불안 원인은 원어민과의 상호작용)</span>였으며, 중국·한국·일본 학습자가 다른 집단보다 더 불안해하는 경향을 보였다고 보고했다<sup class="cite"><a id="cite-46-1" href="#ref-46" data-ref="46" aria-label="출처 46: Woodrow 2006">46</a></sup>. 다만 불안의 설명력은 부분적이다. 메타분석은 불안과 성취의 상관을 r = −.36<sup class="cite"><a id="cite-47-1" href="#ref-47" data-ref="47" aria-label="출처 47: Teimouri, Goetze &amp; Plonsky 2019, SSLA">47</a></sup>, r = −.34<sup class="cite"><a id="cite-48-1" href="#ref-48" data-ref="48" aria-label="출처 48: Zhang 2019, Modern Language Journal">48</a></sup>로 추정하는데, 이는 분산의 약 12–13%에 해당한다. Zhang은 이 상관이 숙달도 수준과 무관하게 안정적이라고 보고했고, 이는 실력이 좋아져도 불안이 남는 한국의 관찰과 맞는다.</p>
+<h3 id="sec-3-2">동기는 자신감을 거쳐야만 말이 된다: 경로계수 .83</h3>
+<p>&quot;동기는 높은데 말은 안 한다&quot;는 패턴을 통계로 보여 준 것이 Kim (2004, Ohio State University 박사 논문)이다. 한국 대학생 191명을 구조방정식으로 분석한 결과 <q lang="en">Twenty-two percent of the participants chose not to communicate in English at all</q><span class="tr">(참여자의 22%는 영어로 전혀 소통하지 않는 쪽을 택했다)</span>. 의사소통 의지(WTC)를 결정한 것은 거의 전적으로 &#39;영어 의사소통 자신감&#39;(경로계수 <strong>.83</strong>)이었고, 동기는 WTC에 직접 효과가 없이 자신감을 통해서만(간접 효과 .66) 작용했다. 그 자신감은 낮은 불안(−.35)과 높은 &#39;지각된&#39; 능력(.65)으로 구성된다. WTC와 지각된 능력의 상관(r = .44)은 불안과의 상관(r = −.20)의 두 배였다<sup class="cite"><a id="cite-49-1" href="#ref-49" data-ref="49" aria-label="출처 49: Kim 2004, OhioLINK">49</a></sup>. 실제 실력이 아니라 스스로 얼마나 잘한다고 생각하는지가 입을 여닫는다.</p>
+<p>대규모 조사도 같은 그림이다. Lee &amp; Chiu (2023, <em>Annual Review of Applied Linguistics</em>)가 한국 중·고·대학생 1,269명을 조사했을 때 교실 안 WTC 평균은 5점 척도에서 2.68로 중간점 아래였고, 대면 불안은 교실 내 WTC를 낮췄다(표준화 총효과 −.178). 저자들은 배경을 이렇게 요약한다. <q lang="en">many English as a Foreign Language (EFL) students study English to pass exams but rarely speak it</q><span class="tr">(많은 EFL 학생은 시험에 합격하려고 영어를 공부하지만 좀처럼 말하지는 않는다)</span><sup class="cite"><a id="cite-50-1" href="#ref-50" data-ref="50" aria-label="출처 50: Lee &amp; Chiu 2023">50</a></sup>. 한국과 스웨덴 고교생을 비교한 Lee, Sylvén &amp; Lee (2021)에서는 한국에서만 &#39;남의 기대에 부응하려는 자아(ought-to L2 self)&#39;와 영어 억양에 대한 태도(자기 억양 포함)가 WTC를 예측했다<sup class="cite"><a id="cite-51-1" href="#ref-51" data-ref="51" aria-label="출처 51: Lee, Sylvén &amp; Lee 2021, JMMD">51</a></sup>. 외부의 기대와 억양 이데올로기가 한국 특유의 변수로 등장한다.</p>
+<h3 id="sec-3-3">원어민 앞의 &#39;주눅&#39;, 한국인 앞의 이중 구속</h3>
+<p>누구 앞에서 말하느냐에 따라 두려움의 성격이 달라진다. Edwards (2006, University of Nottingham 박사 논문)의 초록은 문제를 이렇게 정의한다. <q lang="en">Many Koreans not only feel strongly motivated to study English but they also enthusiastically pursue learning the language, and yet when real contact situations arise in which English could be used, many Koreans remain unwilling to do so</q><span class="tr">(많은 한국인은 영어 공부에 강한 동기를 느끼고 열성적으로 배우지만, 실제로 영어를 쓸 수 있는 접촉 상황이 오면 여전히 쓰려 하지 않는다)</span>. 그리고 영어 사용에 유의한 영향을 주는 요인으로 비한국 세계와의 이전 접촉과 함께 <q lang="en">the presence and relative status of other Koreans at the communication event</q><span class="tr">(그 자리에 있는 <strong>다른 한국인의 존재와 상대적 지위</strong>)</span>를 꼽았다<sup class="cite"><a id="cite-52-1" href="#ref-52" data-ref="52" aria-label="출처 52: Edwards 2006, CORE">52</a></sup>. 같은 제목의 2005년 국내 학술지 논문 초록은 원어민과 단둘이 있을 때보다 다른 한국인이 있을 때 WTC가 더 낮았다고 요약되지만, 이는 2차 출처·국내 학술지 수준의 단서다.</p>
+<p>사회언어학자 Joseph Sung-Yul Park은 한국인끼리의 대화를 분석해 그 기제를 보여 주었다. 한국인 화자는 영어 능력을 공개적으로 드러내는 순간을 문제 상황으로 취급하며, 사과나 부정적 자기 평가를 앞뒤에 붙인다. 이는 <q lang="en">avoiding risky social positions in interaction such as being seen as bragging about one&#39;s competence in English</q><span class="tr">(영어 실력을 자랑하는 것으로 보이는 것 같은 위험한 사회적 위치를 피하는)</span> 방법이다. 그는 영어를 꽤 잘하는 한국인도 같은 당혹감을 드러낸다는 점에서 이것이 <q lang="en">not purely a matter of felt emotion</q><span class="tr">(순전히 느끼는 감정의 문제만은 아닌)</span> 사회적으로 공유된 태도라고 본다<sup class="cite"><a id="cite-53-1" href="#ref-53" data-ref="53" aria-label="출처 53: Park 2011, Pragmatics 21(2)">53</a></sup>. Rüdiger (2018, <em>Open Linguistics</em>)의 한국 대학생 74명 설문에서도 영어 외래어를 많이 쓰는 사람에 대한 부정·혼합 응답 49건 중 27%가 그런 사람을 &#39;잘난 척하는 사람&#39;으로 보았다<sup class="cite"><a id="cite-54-1" href="#ref-54" data-ref="54" aria-label="출처 54: Rüdiger 2018">54</a></sup>. 해외 체류 경험이 4년 이상인 이중언어 화자 10명을 면담한 Vasilopoulos (2015)는 이들이 주변에 섞이기 위해 영어를 전략적으로 쓰거나 쓰지 않는다고 보고했다<sup class="cite"><a id="cite-55-1" href="#ref-55" data-ref="55" aria-label="출처 55: Vasilopoulos 2015, Journal of Language, Identity &amp; Education">55</a></sup>. 못하면 &quot;한국인은 영어를 못한다&quot;는 각본을 확인해 주고, 잘하면 잘난 척이 된다. 가장 안전한 선택은 말하지 않는 것이다.</p>
+<p>원어민 앞의 감정에 대해 Park은 &#39;주눅(junuk)&#39;이라는 한국어를 분석 개념으로 썼다. 그는 이를 <q lang="en">a strong sense of inferiority and inadequacy that paralyzes a person confronting a superior or powerful figure</q><span class="tr">(우월하거나 힘 있는 상대 앞에서 사람을 마비시키는 강한 열등감과 부족감)</span>로 정의하고 <q lang="en">Even those with reasonable competence in English experience junuk</q><span class="tr">(영어를 상당히 하는 사람도 주눅을 경험한다)</span>라고 쓴다(저자 본인의 챕터 소개 페이지 기준이며 인쇄본과의 문구 대조가 필요하다)<sup class="cite"><a id="cite-56-1" href="#ref-56" data-ref="56" aria-label="출처 56: Park 2015, author's page">56</a><span class="cite-sep">,</span><a id="cite-57-1" href="#ref-57" data-ref="57" aria-label="출처 57: chapter in Unequal Englishes">57</a></sup>. 그의 저서 <em>The Local Construction of a Global Language</em> (2009)는 영어를 둘러싼 세 가지 이데올로기, 곧 필수화(necessitation), 외재화(externalization), 자기 비하(self-deprecation)를 제시하는데, 서평의 정리에 따르면 자기 비하는 <q lang="en">Korean people are poor English speakers despite their investments in learning English</q><span class="tr">(한국인은 영어 학습에 투자했음에도 영어를 못한다)</span>는 공유된 믿음이다<sup class="cite"><a id="cite-58-1" href="#ref-58" data-ref="58" aria-label="출처 58: TESL-EJ review of Park 2009">58</a><span class="cite-sep">,</span><a id="cite-59-1" href="#ref-59" data-ref="59" aria-label="출처 59: book DOI">59</a></sup>. 귀국한 통번역사를 연구한 Cho (2015, <em>Multilingua</em>)는 유창한 귀국자조차 <q lang="en">unrealistically high &#39;native-like&#39; expectations</q><span class="tr">(비현실적으로 높은 &#39;원어민 같은&#39; 기대)</span> 때문에 불안해한다고 보고했다<sup class="cite"><a id="cite-60-1" href="#ref-60" data-ref="60" aria-label="출처 60: Cho 2015">60</a></sup>. 이 설명은 왜 실력이 늘어도 불안이 사라지지 않는지를 풀어 준다. 기준이 &#39;원어민다움&#39;이면 누구도 통과하지 못한다.</p>
+<h3 id="sec-3-4">&#39;유교적 침묵&#39;론은 상황 요인 앞에서 힘을 잃는다</h3>
+<p>체면과 위계를 침묵의 원인으로 드는 질적 연구는 여럿 있다. 미국 대학원의 한국인 학생 2명을 연구한 Choi (2015, <em>TESOL Journal</em>)는 침묵의 이유로 전공 용어 부족, <q lang="en">Korean classroom mannerisms</q><span class="tr">(한국식 교실 습관)</span>, <q lang="en">face saving</q><span class="tr">(체면 유지)</span>을 들었다. 그런데 같은 학생들이 온라인 토론 게시판에서는 적극적으로 참여했다<sup class="cite"><a id="cite-61-1" href="#ref-61" data-ref="61" aria-label="출처 61: Choi 2015">61</a></sup>. 침묵은 참여 의지의 부재가 아니라 &#39;공개적인 실시간 구두 수행&#39;이라는 상황의 산물이다. Littlewood (2000, <em>ELT Journal</em>)는 아시아 8개국과 유럽 3개국 학생을 비교해 <q lang="en">there is actually less difference in attitudes to learning between Asian and European countries than between individuals within each country</q><span class="tr">(학습 태도의 차이는 아시아와 유럽 국가 사이보다 각국 안의 개인 사이에서 실제로 더 크다)</span>라고 결론 내렸다<sup class="cite"><a id="cite-62-1" href="#ref-62" data-ref="62" aria-label="출처 62: Littlewood 2000">62</a></sup>. Cheng (2000, <em>System</em>)도 아시아 학생의 과묵함을 문화가 아닌 교수법·숙달도 같은 상황 요인으로 본다고 인용되지만, 이는 2차 출처로만 확인했다<sup class="cite"><a id="cite-63-1" href="#ref-63" data-ref="63" aria-label="출처 63: Cheng 2000">63</a></sup>. 체면 의식을 타당화된 척도로 측정해 한국인의 말하기 수행과 통계적으로 연결한 국제 연구는 찾지 못했다.</p>
+<p>개입 연구는 인과의 방향을 가늠하게 해 준다. Jin (2024, <em>British Journal of Educational Technology</em>)의 한 학기 준실험(한국 대학생 49명)에서 혼자 영상을 찍는 브이로그 과제는 <q lang="en">significantly decreased FLSA and bolstered WTC</q><span class="tr">(외국어 말하기 불안을 유의하게 낮추고 WTC를 높였으며)</span>, 유창성과 어휘는 통제 집단보다 더 향상되었지만 정확성에는 변화가 없었다<sup class="cite"><a id="cite-64-1" href="#ref-64" data-ref="64" aria-label="출처 64: Jin 2024">64</a></sup>. 한국 학습자 1,265명 조사에서 비공식 디지털 영어 활동은 불안 감소와 즐거움 증가를 거쳐 WTC를 높였다<sup class="cite"><a id="cite-65-1" href="#ref-65" data-ref="65" aria-label="출처 65: Lee, Xie &amp; Lee, JMMD">65</a></sup>. 효과가 있는 개입의 공통점은 실시간으로 지켜보는 한국인 청중을 없애거나 약하게 만든다는 것이다. 다만 Jin의 연구는 단일 기관의 소규모 연구이고, 줄어든 불안이 한국인 동료 앞의 대면 말하기로 옮겨 가는지를 추적한 연구는 없다.</p>
+<h2 id="sec-4"><span class="kicker">해외 논문 ③ 언어</span>언어 거리는 실재하지만 말하기 격차만 따로 설명하지 못한다</h2>
+<h3 id="sec-4-1">한국어에 없는 소리 대립과 음절 구조가 발음의 고비를 만든다</h3>
+<p>실험 음성학은 한국어 화자의 어려움이 영어에는 있고 한국어 음운에는 없는 대립에 몰려 있음을 일관되게 보여 준다. /r/–/l/에 대해 Borden, Gerber &amp; Milsark (1983, <em>Language Learning</em>)은 훈련이 <q lang="en">short term improvement in production with little carryover</q><span class="tr">(산출에서 단기적 향상을 가져왔으나 전이는 거의 없었다)</span>라고 보고했고<sup class="cite"><a id="cite-66-1" href="#ref-66" data-ref="66" aria-label="출처 66: Borden et al. 1983">66</a></sup>, Ingram &amp; Park (1998, <em>JASA</em>)은 식별 수행에서 모국어 음운 학습의 효과가 음향적 변별 가능성의 효과를 압도하며 단어 내 위치에 따라 난도가 달라진다고 밝혔다<sup class="cite"><a id="cite-67-1" href="#ref-67" data-ref="67" aria-label="출처 67: Ingram &amp; Park 1998">67</a></sup>. 마찰음에 대해서는 한국어에 /f v θ ð/에 해당하는 소리가 없다는 점이 출발점이다<sup class="cite"><a id="cite-68-1" href="#ref-68" data-ref="68" aria-label="출처 68: Silbert, de Jong &amp; Park 2005, IULC Working Papers">68</a></sup>. 흔히 교재에 실리는 구체적 대치 패턴(/f/→/p/, /θ/→/s/ 등)과 혼동 모음 쌍(/i/–/ɪ/ 등)은 이번 조사에서 실험 논문 원문으로 확인하지 못했다.</p>
+<p>음절 구조의 영향은 더 깊다. Darcy &amp; Thomas (2019, <em>Bilingualism: Language and Cognition</em>)에 따르면 <q lang="en">Word-initial obstruent-liquid clusters, frequent in English (e.g., blue), are prohibited in Korean</q><span class="tr">(blue처럼 영어에 흔한 어두 장애음-유음 자음군은 한국어에서 허용되지 않는다)</span>. 어휘 판단 과제에서 한국인 학습자만 모음이 삽입된 비단어 [bʊˈluː]를 실제 영어 단어로 받아들였다<sup class="cite"><a id="cite-69-1" href="#ref-69" data-ref="69" aria-label="출처 69: Darcy &amp; Thomas 2019">69</a></sup>. Kabak &amp; Idsardi (2007, <em>Language and Speech</em>)도 지각적 모음 삽입이 모국어 음절 구조 제약에서 나온다고 보았다<sup class="cite"><a id="cite-70-1" href="#ref-70" data-ref="70" aria-label="출처 70: Kabak &amp; Idsardi 2007">70</a></sup>. &#39;브루&#39;처럼 말하는 것은 조음 습관만이 아니라 그렇게 듣고 그렇게 저장한 단어를 충실히 출력한 결과일 수 있다. 어말 폐쇄음도 오래 남는다. Baker (2010)는 <q lang="en">Even learners with 10 years of L2 experience did not always produce stop consonant voicing accurately</q><span class="tr">(영어 경험이 10년인 학습자도 폐쇄음의 유·무성 구분을 항상 정확히 산출하지는 못했다)</span>라고 보고했다<sup class="cite"><a id="cite-71-1" href="#ref-71" data-ref="71" aria-label="출처 71: Baker 2010, Bilingualism: Language and Cognition">71</a></sup>.</p>
+<p>나이 효과도 한국인 이민자 연구가 핵심 자료다. Yeni-Komshian, Flege &amp; Liu (2000)에서 1–5세에 미국에 온 한국인의 영어 발음은 원어민에 가까웠고 6–23세로 갈수록 억양이 강해졌다. 저자들은 이를 성숙에 따른 결정적 시기보다 두 언어 체계의 상호작용으로 해석했다<sup class="cite"><a id="cite-72-1" href="#ref-72" data-ref="72" aria-label="출처 72: Yeni-Komshian, Flege &amp; Liu 2000, Bilingualism: Language and Cognition">72</a></sup>. 반면 Johnson &amp; Newport (1989, <em>Cognitive Psychology</em>)는 한국어·중국어 화자 46명의 문법 판단 자료로 결정적 시기를 주장했다<sup class="cite"><a id="cite-73-1" href="#ref-73" data-ref="73" aria-label="출처 73: Johnson &amp; Newport 1989">73</a></sup>. 해석은 갈리지만 함의는 같다. 10–15년 몰입한 이민자에게도 억양이 남는다면, 교실에서 배운 학습자가 원어민 같은 발음에 이르지 못하는 것은 노력 부족의 증거가 아니다.</p>
+<h3 id="sec-4-2">강세가 없는 언어의 화자는 영어 강세를 덜 듣고 덜 쓴다</h3>
+<p>운율에서 가장 탄탄한 사실은 한국어에 어휘 강세가 없다는 것이다. Lin, Wang, Idsardi &amp; Xu (2014)는 <q lang="en">While both English and Mandarin have contrastive stress at the word-level, Korean does not</q><span class="tr">(영어와 중국어는 단어 수준의 대조적 강세가 있지만 한국어는 없다)</span>라는 전제에서, 숙달도를 맞춘 뒤에도 한국어 화자가 강세 처리에서 영어·중국어 화자보다 불리하며 어휘 접근에 강세를 활용하지 않는다고 보고했다<sup class="cite"><a id="cite-74-1" href="#ref-74" data-ref="74" aria-label="출처 74: Lin et al. 2014, Bilingualism: Language and Cognition">74</a></sup>. 산출에서도 Lee, Guion &amp; Harada (2006, <em>SSLA</em>)는 한국인 화자가 강세·비강세 모음 사이의 세기와 길이 차이를 원어민보다 작게 만들고, 늦게 배운 화자는 비강세 모음을 약화시키지 않고 철자대로 발음한다고 밝혔다<sup class="cite"><a id="cite-75-1" href="#ref-75" data-ref="75" aria-label="출처 75: Lee, Guion &amp; Harada 2006">75</a></sup>. 한국 중학생 75명을 분석한 Lee &amp; Song (2019, <em>Applied Psycholinguistics</em>)에서는 표준 리듬 지표가 숙달도와 예상대로 상관하지 않았고, 강세를 준 단어의 비율과 강세 오류율이 평정 점수와 상관했다(ρ = −.57, −.60). 덜 능숙한 학습자는 너무 많은 단어에 강세를 준다. 리듬 지표가 숙달도를 따라가지 못했다는 이 결과는 &quot;한국인은 음절 박자로 영어를 말한다&quot;는 통설이 약한 측정 도구에 기대고 있음을 뜻한다<sup class="cite"><a id="cite-76-1" href="#ref-76" data-ref="76" aria-label="출처 76: Lee &amp; Song 2019">76</a></sup>.</p>
+<p>억양의 &#39;소리&#39;보다 유창성이 더 중요할 수 있다는 점도 눈에 띈다. 미국 거주 한국인 성인 30명을 분석한 Trofimovich &amp; Baker (2006, <em>SSLA</em>)에서 휴지 길이와 발화 속도는 강세 박자나 음높이 정렬보다 외국인 억양 인상에 더 크게 기여했다<sup class="cite"><a id="cite-77-1" href="#ref-77" data-ref="77" aria-label="출처 77: Trofimovich &amp; Baker 2006">77</a></sup>. 느리고 자주 끊기는 발화 자체가 &#39;어려움&#39;의 청각적 실체이며, 이는 연습량과 처리 부담의 문제로 이어진다. 희망적인 근거도 있다. 한국 고교생 57명을 대상으로 한 Jung, Kim &amp; Murphy (2017, <em>SSLA</em>)에서 청각 점화 과제는 목표 강세 패턴의 정확한 산출을 향상시켰다. 저자들은 어휘 강세를 <q lang="en">an instructional component often neglected</q><span class="tr">(자주 방치되는 교수 요소)</span>라고 불렀다<sup class="cite"><a id="cite-78-1" href="#ref-78" data-ref="78" aria-label="출처 78: Jung, Kim &amp; Murphy 2017">78</a></sup>.</p>
+<h3 id="sec-4-3">관사와 복수는 C2에서도 90%를 넘지 못한다</h3>
+<p>문법에서는 한국어에 없거나 다르게 실현되는 범주가 늦게 습득되고 오래 흔들린다. Cambridge Learner Corpus의 시험 답안 약 11,900편을 분석한 Murakami &amp; Alexopoulou (2016, <em>SSLA</em>)는 <q lang="en">The absence of the equivalent form in the L1 nearly always leads to an accuracy below 90% in all morphemes</q><span class="tr">(모국어에 대응 형태가 없으면 거의 항상 모든 형태소에서 정확도가 90% 아래로 떨어진다)</span>라고 보고했고, 관사는 한국어 화자에게서 일관되게 하위였다. 최상위 C2 수준에서도 그랬다<sup class="cite"><a id="cite-79-1" href="#ref-79" data-ref="79" aria-label="출처 79: Murakami &amp; Alexopoulou 2016">79</a></sup>. Luk &amp; Shirai (2009, <em>Language Learning</em>)는 <q lang="en">L1 transfer is much stronger than is portrayed in many SLA textbooks</q><span class="tr">(모국어 전이는 많은 제2언어 습득 교재가 그리는 것보다 훨씬 강하다)</span>라고 결론 내렸다<sup class="cite"><a id="cite-80-1" href="#ref-80" data-ref="80" aria-label="출처 80: Luk &amp; Shirai 2009">80</a></sup>. 이 자료는 글쓰기 자료이므로, 시간 압박이 있는 말하기에서는 부담이 더 클 것이라는 점은 합리적 추론이지 직접 측정된 결과가 아니다.</p>
+<p>두 가지 통념은 근거가 약하다. 첫째, &quot;한국어가 주어 생략 언어라서 영어에서도 주어를 빼먹는다&quot;는 주장에 대해 Park (2004, <em>Second Language Research</em>)은 한국어 유형의 화자가 주어보다 목적어를 더 많이, 더 오래 생략한다고 정리했다<sup class="cite"><a id="cite-81-1" href="#ref-81" data-ref="81" aria-label="출처 81: Park 2004">81</a></sup>. 둘째, &quot;SOV를 SVO로 바꾸느라 머릿속에서 번역한다&quot;는 설명을 직접 검증한 실험은 찾지 못했다. 오히려 Shin &amp; Christianson (2009, <em>Cognition</em>)은 한국어-영어 이중언어 화자에게서 <q lang="en">structural priming across languages can occur ... independent of argument order</q><span class="tr">(언어 간 구조 점화는 논항 순서와 무관하게 일어날 수 있다)</span>는 결과를 얻어, 어순이 달라도 통사 표상이 공유됨을 보였다<sup class="cite"><a id="cite-82-1" href="#ref-82" data-ref="82" aria-label="출처 82: Shin &amp; Christianson 2009">82</a></sup>. 더 잘 뒷받침되는 설명은 단어 단위 번역이 아니라 메시지를 한국어식으로 개념화한다는 것이다. Choi &amp; Lantolf (2008, <em>SSLA</em>)에서 고급 화자들은 <q lang="en">despite their high level of proficiency ... appear to retain their L1 TFS patterns</q><span class="tr">(높은 숙달도에도 불구하고 모국어의 &#39;말하기 위한 사고&#39; 패턴을 유지하는 것으로 보인다)</span><sup class="cite"><a id="cite-83-1" href="#ref-83" data-ref="83" aria-label="출처 83: Choi &amp; Lantolf 2008">83</a></sup>.</p>
+<h3 id="sec-4-4">FSI 2,200시간과 &#39;대칭 가정&#39;의 한계</h3>
+<p>미국 국무부 Foreign Service Institute는 한국어를 아랍어·중국어·일본어와 함께 영어 화자에게 <q lang="en">exceptionally difficult</q><span class="tr">(유난히 어려운)</span> Category IV로 분류하고, 실무 수준 도달에 <strong>88주·2,200수업시간</strong>이 걸린다고 추정한다. Category I 언어(24–30주)의 약 3–3.7배다<sup class="cite"><a id="cite-84-1" href="#ref-84" data-ref="84" aria-label="출처 84: U.S. Department of State, archived">84</a></sup>. Chiswick &amp; Miller (2005)는 이 자료로 언어 거리 지수를 만들었고 한국어와 일본어에 영어로부터의 최대 거리를 부여했다. 1990년 미국 인구조사의 이민자 분석에서 모국어가 스웨덴어(거리 최소)에서 일본어(한국어와 같은 최대 거리)로 바뀌면 영어 능숙 확률이 약 17%포인트 낮아졌는데, 이는 학교 교육 약 5.4년의 효과와 같다<sup class="cite"><a id="cite-85-1" href="#ref-85" data-ref="85" aria-label="출처 85: Chiswick &amp; Miller, IZA DP 1246">85</a></sup>.</p>
+<p>그러나 이 수치를 한국인의 말하기 문제에 그대로 적용할 수는 없다. 영어 화자에게 한국어가 어려운 만큼 한국어 화자에게 영어가 어렵다는 것은 저자들 스스로 <q lang="en">the assumption of linguistic symmetry</q><span class="tr">(언어적 대칭의 가정)</span>라고 부른 전제다. 출신 국가를 통제하면 거리 효과는 급격히 줄어드는데, 언어와 국가가 겹치기 때문이다. 어순 유사성이 영어 성적을 예측한다는 Kim &amp; Lee (2010, <em>Applied Economics</em>)의 국가 단위 TOEFL 분석에는 말하기 점수가 들어 있지 않다<sup class="cite"><a id="cite-86-1" href="#ref-86" data-ref="86" aria-label="출처 86: Kim &amp; Lee 2010">86</a></sup>. 결정적으로, 같은 최대 거리로 분류되는 일본의 TOEFL 평균은 73점이고 한국은 86점이다. 언어 거리는 한국인이 네덜란드인·독일인보다 더 큰 과제를 안고 출발한다는 사실을 설명하지만, 한국인의 읽기는 세계 평균 이상인데 말하기만 처지는 이유는 설명하지 못한다.</p>
+<h2 id="sec-5"><span class="kicker">해외 칼럼</span>20여 년째 같은 진단, 갈리는 것은 문화냐 제도냐</h2>
+<h3 id="sec-5-1">혀 수술에서 &#39;미친 수능&#39;까지, 소재만 바뀌었다</h3>
+<p>해외 독자에게 전해진 인과 설명은 2002년부터 2026년까지 놀랄 만큼 안정적이다. 바뀐 것은 이야기의 소재다. <em>Los Angeles Times</em>의 Barbara Demick은 2002년 기사 &quot;Some in S. Korea Opt for a Trim When English Trips the Tongue&quot;에서 R/L 발음을 위해 아이의 설소대를 자르는 서울 부모들을 보도했다. 기사는 <q lang="en">Learning English is almost the national religion</q><span class="tr">(영어 학습은 거의 국교다)</span>이라는 EBS 진행자 Jonathan Hilts의 말을 전하면서, 진짜 장애는 한국어가 L과 R을 구분하지 않는 데 있다는 언어학자들의 견해를 실었다 <span class="vtag">재게재본으로 확인</span><sup class="cite"><a id="cite-87-1" href="#ref-87" data-ref="87" aria-label="출처 87: LINGUIST lgpolicy-list reprint">87</a></sup>. 2006년 AFP는 파주 영어마을을 다루며 캠프 책임자 Jeffrey Jones의 진단을 실었다. <q lang="en">They spend a lot of time learning English. They can read probably better than I can, but they have trouble speaking</q><span class="tr">(그들은 영어 공부에 많은 시간을 쓴다. 읽기는 아마 나보다 잘할 것이다. 하지만 말하기는 어려워한다)</span><sup class="cite"><a id="cite-88-1" href="#ref-88" data-ref="88" aria-label="출처 88: Taipei Times / AFP, 5 Apr 2006">88</a></sup>. 같은 해 Voice of America는 손학규 당시 경기지사의 말을 전했다. <q lang="en">Everyone in Korea [feels] afraid of meeting foreigners, engaging foreigners</q><span class="tr">(한국에서는 누구나 외국인을 만나고 상대하는 것을 두려워한다)</span><sup class="cite"><a id="cite-89-1" href="#ref-89" data-ref="89" aria-label="출처 89: VOA">89</a></sup>. 2008년 <em>The New York Times</em>의 Norimitsu Onishi는 &#39;기러기 가족&#39;을 다루며 2006년 한 해 초·중·고생 29,511명이 한국을 떠났다고 보도했다 <span class="vtag">재게재본으로 확인</span><sup class="cite"><a id="cite-90-1" href="#ref-90" data-ref="90" aria-label="출처 90: LINGUIST lgpolicy-list reprint">90</a></sup>.</p>
+<p>2025년의 소재는 수능 영어였다. 아일랜드 RTÉ는 1등급 비율이 3%를 조금 넘어 2018년 절대평가 도입 이후 최저였고, 70분에 45문항을 풀어야 했으며 칸트와 홉스, 게임 아바타에 관한 지문이 나왔고, 출제 책임자가 사퇴했다고 보도했다<sup class="cite"><a id="cite-91-1" href="#ref-91" data-ref="91" aria-label="출처 91: RTÉ, 12 Dec 2025">91</a></sup>. BBC의 &quot;&#39;insane&#39; English test&quot; 기사는 원문을 열지 못해 2차 인용으로만 확인했다<sup class="cite"><a id="cite-92-1" href="#ref-92" data-ref="92" aria-label="출처 92: Language Log">92</a></sup>. 이 논란에서 미국 출신의 전 상명대 영어교육과 부교수 Samuel Denny는 <q lang="en">These questions don&#39;t reflect real-world communication or practical ability</q><span class="tr">(이 문항들은 실제 의사소통이나 실용 능력을 반영하지 않는다)</span>라고 비판했고, 한국외대 김수연 교수는 <q lang="en">The CSAT is not simply a language test, it measures students&#39; reading comprehension</q><span class="tr">(수능은 단순한 언어 시험이 아니라 학생의 독해력을 측정한다)</span>이라고 반박했다<sup class="cite"><a id="cite-93-1" href="#ref-93" data-ref="93" aria-label="출처 93: Korea Times, 14 Nov 2025">93</a></sup>. 시험이 의사소통을 재려는 것이 아니라는 이 반론은, 역설적으로 논문들이 지적한 문제의 핵심을 확인해 준다.</p>
+<p>칼럼이 되풀이하는 진단은 세 갈래다. 첫째는 시험이다. KAIST 초빙교수 Tim Thompson은 2012년 수능에 말하기 영역이 없고 객관식이어서 말하기 쪽으로 환류효과가 생기지 않는다며 <q lang="en">the blame cannot be laid on public school English teachers</q><span class="tr">(책임을 공립학교 영어 교사에게 돌릴 수 없다)</span>라고 썼다<sup class="cite"><a id="cite-94-1" href="#ref-94" data-ref="94" aria-label="출처 94: Korea JoongAng Daily, 29 Nov 2012">94</a></sup>. 은퇴한 고교 영어 교사 박성익은 2024년 <q lang="en">people in our country study English to do well on tests, not to become good at English</q><span class="tr">(우리나라 사람들은 영어를 잘하려고가 아니라 시험을 잘 보려고 영어를 공부한다)</span>라고 요약했다<sup class="cite"><a id="cite-95-1" href="#ref-95" data-ref="95" aria-label="출처 95: Korea Times, 5 Nov 2024">95</a></sup>. 둘째는 실수 공포다. 서울 주재 기자 Andrew Salmon은 <q lang="en">I suspect the issue is not lack of English, but fear of making mistakes and &#39;losing face&#39;</q><span class="tr">(문제는 영어 부족이 아니라 실수와 &#39;체면 손상&#39;에 대한 두려움이라고 본다)</span>라고 썼고<sup class="cite"><a id="cite-96-1" href="#ref-96" data-ref="96" aria-label="출처 96: Korea Times, 6 Jun 2016">96</a></sup>, 이화여대 강사 Christopher Carpenter는 <q lang="en">But only by speaking will hesitant English speakers make the transition to fluency</q><span class="tr">(주저하는 화자는 오직 말을 함으로써만 유창함으로 넘어간다)</span>라고 덧붙였다<sup class="cite"><a id="cite-97-1" href="#ref-97" data-ref="97" aria-label="출처 97: Korea JoongAng Daily, 21 Jun 2009">97</a></sup>. 셋째는 노출 부재다. 전 <em>Financial Times</em> 한국 특파원 John Burton은 북유럽의 성공을 초등 조기 교육, 유창한 교사, 그리고 TV 방송에서 찾았다. <q lang="en">Instead of being dubbed, they are subtitled so that most viewers become familiar with the sound of English</q><span class="tr">(더빙 대신 자막을 달아 대부분의 시청자가 영어 소리에 익숙해진다)</span><sup class="cite"><a id="cite-98-1" href="#ref-98" data-ref="98" aria-label="출처 98: Korea Times, 27 Sep 2022">98</a></sup>. 여기에 원어민 같은 유창함이라는 목표 자체를 문제 삼는 목소리가 더해진다. 당시 Harvard Korea Institute 연구원이던 Jason Lim은 <q lang="en">English is just a means to an end, not the end itself</q><span class="tr">(영어는 목적을 위한 수단일 뿐 그 자체가 목적이 아니다)</span>라고 썼고<sup class="cite"><a id="cite-99-1" href="#ref-99" data-ref="99" aria-label="출처 99: Korea Times, 15 Oct 2007">99</a></sup>, 2024년 <em>Korea Herald</em> 학생 칼럼은 <q lang="en">Variations in pronunciation are not a matter of right or wrong</q><span class="tr">(발음의 차이는 옳고 그름의 문제가 아니다)</span>이라며 억양 집착을 비판했다<sup class="cite"><a id="cite-100-1" href="#ref-100" data-ref="100" aria-label="출처 100: Korea Herald, 23 Aug 2024">100</a></sup>.</p>
+<h3 id="sec-5-2">Huer의 문화론과 Stevens의 반박</h3>
+<p>칼럼니스트들이 가장 날카롭게 갈리는 지점은 원인이 문화인가 제도인가다. Jon Huer는 2009년 <em>Korea Times</em> 칼럼에서 문화론의 극단을 대표했다. <q lang="en">Korea&#39;s proud mindset is one of the worst culprits of the English ineptitude</q><span class="tr">(한국의 자존심 강한 사고방식이 영어 무능의 최악의 원인 가운데 하나다)</span><sup class="cite"><a id="cite-101-1" href="#ref-101" data-ref="101" aria-label="출처 101: Korea Times, &quot;Is Poor English of Koreans Cultural?&quot;">101</a></sup>. 강남의 학원 강사 Ray Stevens는 같은 해 같은 신문에서 Huer를 직접 반박하며 암기식 수업, 질 낮은 교육, 나이별 반 편성, 끊임없는 시험을 원인으로 들었다. <q lang="en">Speaking requires creativity, spontaneity and risk-taking: not the hallmarks of Korean education</q><span class="tr">(말하기에는 창의성, 즉흥성, 위험 감수가 필요한데, 이는 한국 교육의 특징이 아니다)</span><sup class="cite"><a id="cite-102-1" href="#ref-102" data-ref="102" aria-label="출처 102: Korea Times, 4 May 2009">102</a></sup>. 조사된 칼럼 전체를 보면 한국에 사는 외국인 기고자는 &#39;문화·체면&#39; 설명(Huer, Lucchesi, Salmon)과 &#39;제도·교수법&#39; 설명(Stevens, Thompson, Fouser, Burton)으로 나뉘고, 영어로 글을 쓰는 한국인 기고자는 압도적으로 제도 설명을 택한다. 논문의 근거는 후자 편이다. 앞 절에서 본 대로 침묵은 상황에 따라 켜지고 꺼진다.</p>
+<h3 id="sec-5-3">Krashen과 Fouser는 통념의 처방과 전제를 각각 뒤집는다</h3>
+<p>두 전문가는 칼럼 다수의 합의에서 벗어난다. USC 명예교수 Stephen Krashen은 Kyung Sook Cho와 함께 쓴 &quot;The Cure for English Fever? Stories and Self-Selected Reading in English&quot; (2015, <em>KAERA Research Forum</em>)에서 한국의 처방 자체를 비판했다. <q lang="en">The philosophy seems to be that if the traditional methods didn&#39;t produce results, let&#39;s do them harder</q><span class="tr">(전통적 방법이 성과를 내지 못했다면 그것을 더 세게 하자는 것이 철학인 듯하다)</span>. 그는 영어마을이 아니라 영어 도서관에 투자하라고 권하고, 가장 효과적인 초급 수업은 학생이 <q lang="en">not forced to speak</q><span class="tr">(말하기를 강요받지 않는)</span> 수업이라고 주장한다<sup class="cite"><a id="cite-103-1" href="#ref-103" data-ref="103" aria-label="출처 103: Cho &amp; Krashen 2015">103</a></sup>. &quot;말하기 연습을 늘리고 말하기 시험을 넣자&quot;는 가장 흔한 처방과 정면으로 부딪히는 입장이다. 이 입장은 강요된 발화가 불안을 키운다는 점에서는 앞의 불안 연구와 통하지만, 말할 기회가 주어질 때 WTC가 오른다는 연구들과는 긴장 관계에 있다.</p>
+<p>전 서울대 교수 Robert J. Fouser는 15년에 걸쳐 진단을 발전시켰다. 2011년에는 한국이 문법-번역식에서 CLT로 급하게 건너뛰었지만 CLT는 <q lang="en">essentially alien to Korean teachers</q><span class="tr">(한국 교사들에게 본질적으로 낯선)</span> 방법이었고 실제로는 &#39;시험 점수 접근법&#39;이 지배한다고 썼다<sup class="cite"><a id="cite-104-1" href="#ref-104" data-ref="104" aria-label="출처 104: Korea Times, 2011">104</a></sup>. 2023년에는 전제 자체를 뒤집어, 시험 자료상 한국인은 <q lang="en">fairly proficient</q><span class="tr">(상당히 능숙)</span>하며 <q lang="en">South Korea&#39;s achievement is even more laudable considering the linguistic distance between Korean and English</q><span class="tr">(한국어와 영어의 언어적 거리를 감안하면 한국의 성취는 더욱 칭찬할 만하다)</span>라고 평가했다. 다만 그 자신도 <q lang="en">The tests do not focus on speaking but that usually correlates with overall proficiency</q><span class="tr">(이 시험들은 말하기에 초점을 두지 않지만 말하기는 대개 전반적 숙달도와 상관한다)</span>라고 단서를 달았다 <span class="vtag">재게재본으로 확인</span><sup class="cite"><a id="cite-105-1" href="#ref-105" data-ref="105" aria-label="출처 105: The Star reprint of Korea Herald column, 2023">105</a></sup>. 2026년 칼럼에서는 AI가 번역과 서신을 자동화하면서 영어가 <q lang="en">more as a source of information than as a spoken language</q><span class="tr">(말하는 언어라기보다 정보의 원천으로)</span> 쓰이게 되었고 <q lang="en">English fever has now faded into history</q><span class="tr">(영어 열풍은 이제 역사 속으로 사라졌다)</span>라고 진단했다<sup class="cite"><a id="cite-106-1" href="#ref-106" data-ref="106" aria-label="출처 106: Korea Herald, 1 May 2026">106</a></sup>. 35년 경력의 전직 영어 교사 이응태는 2026년 칼럼에서 다른 가능성을 본다. 말하기 수행평가는 공정성과 교사 역량, 학생 스트레스 문제로 도입되었다가 사라졌지만, AI 말하기 연습은 원어민 학원에 다닐 형편이 안 되거나 친구들 앞에서 말하기를 불안해하는 학생에게 기회를 고르게 만드는 수단이 될 수 있다는 것이다<sup class="cite"><a id="cite-107-1" href="#ref-107" data-ref="107" aria-label="출처 107: Korea Times, 10 Sep 2026">107</a><span class="cite-sep">,</span><a id="cite-108-1" href="#ref-108" data-ref="108" aria-label="출처 108: Korea Times, 18 Nov 2026">108</a></sup>.</p>
+<p>칼럼 조사의 한계도 밝혀 둔다. BBC, <em>The Guardian</em>, <em>The New York Times</em>, <em>The Economist</em>, <em>Financial Times</em>, <em>The Atlantic</em>은 조사 도구의 접근이 차단되어 원문을 열지 못했다. 따라서 여기서 다룬 &#39;해외 칼럼&#39;의 상당수는 한국의 영자 신문(<em>Korea Times</em>, <em>Korea Herald</em>, <em>Korea JoongAng Daily</em>)에 외국인 기고자가 쓴 글이며, 국제 유력지의 실제 보도량은 이보다 많을 것이다.</p>
+<h3 id="sec-5-4">논문과 칼럼을 나란히 놓으면</h3>
+<div class="table-wrap"><table class="t-compare">
+<thead>
+<tr>
+<th>원인</th>
+<th>해외 논문이 밝힌 것</th>
+<th>해외 칼럼이 말한 것</th>
+<th>근거의 강도</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>말하기 없는 고부담 시험</td>
+<td>교사 설문·질적 연구가 일관되게 환류효과 보고, NEAT 폐기 사례</td>
+<td>가장 자주 반복되는 진단 (Jones, Thompson, Fouser)</td>
+<td>일관되지만 인식 조사 중심, 말하기 실력 변화를 직접 잰 연구는 없음</td>
+</tr>
+<tr>
+<td>자신감·평가 불안</td>
+<td>회화 수업에서 불안이 더 높음, WTC는 자신감이 좌우(.83), 한국인 청중 효과</td>
+<td>&quot;실수 공포와 체면&quot; (Salmon, Carpenter, 손학규)</td>
+<td>한국 표본 다수, 자기보고·편의표본</td>
+</tr>
+<tr>
+<td>문화(유교·자존심)</td>
+<td>상황 요인이라는 반론이 우세 (Littlewood, Choi)</td>
+<td>Huer의 문화론과 Stevens의 반박</td>
+<td>약하고 논쟁적</td>
+</tr>
+<tr>
+<td>언어 거리·발음·문법</td>
+<td>개별 현상은 실험으로 확인, 말하기 점수와 직접 연결한 연구는 없음</td>
+<td>혀 수술 기사 속 언어학자, Fouser의 &quot;linguistic distance&quot;</td>
+<td>현상은 강함, 말하기 격차 설명력은 제한적</td>
+</tr>
+<tr>
+<td>실사용 환경 부재</td>
+<td>일상 영어 사용 1–10%인 응시자 39%, 교실 밖 필요 없음</td>
+<td>Burton의 북유럽 비교 (자막 방송, 조기 교육)</td>
+<td>정황 근거</td>
+</tr>
+<tr>
+<td>원어민 기준·영어 이데올로기</td>
+<td>Park의 자기 비하·주눅, Cho의 &#39;원어민 같은&#39; 기대</td>
+<td>원어민 같은 유창함이라는 목표와 억양 집착 비판 (Jason Lim, Korea Herald 학생 칼럼)</td>
+<td>질적 근거 풍부, 양적 검증 없음</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-6">결론</h2>
+<p>세 갈래의 근거를 겹쳐 보면 원인은 목록이 아니라 고리다. 시험이 말하기를 재지 않으니 연습이 없고, 연습이 없으니 스스로 평가하는 능력이 낮고, 지각된 능력이 낮으니 말하기를 피하고, 피하니 다시 연습이 없다. 여기에 &#39;원어민 같은 영어&#39;라는 계속 올라가는 기준이 더해져, 실제로 실력이 늘어도 사회적으로는 &quot;영어를 한다&quot;로 인정되지 않는다. 지난 30년의 정책이 실패한 이유는 이 고리의 한 지점만 건드렸기 때문이다. 원어민 교사와 영어마을은 입력을 늘렸지만 유인을 바꾸지 못했고, NEAT는 유인을 바꾸려 했지만 학교의 준비와 채점 신뢰를 갖추지 못했다. &quot;한국인은 영어를 못한다&quot;는 통념 자체도 고리의 일부다. 데이터상 한국은 일본과 중국을 앞서는데, 스스로를 무능한 화자로 규정하는 믿음이 매번의 영어 대면을 시험으로 바꾼다.</p>
+<figure class="fig" id="fig-loop">
+  <figcaption>
+    <strong>원인은 목록이 아니라 고리다</strong>
+    <span>시험에서 시작한 흐름이 연습, 자기 평가, 회피를 돌아 다시 연습 부족으로 이어진다.</span>
+  </figcaption>
+  <ol class="loop">
+    <li class="loop-start"><b>시험이 말하기를 재지 않는다</b>수능 영어는 듣기 17, 읽기 28, 말하기 0문항</li>
+    <li><b>말하기 연습이 없다</b>수업과 사교육이 시험을 따라간다</li>
+    <li><b>자기 실력을 낮게 본다</b>말할 의지는 지각된 능력과 자신감이 좌우한다</li>
+    <li><b>말하기를 피한다</b>원어민 앞의 주눅, 한국인 앞의 시선</li>
+  </ol>
+  <div class="loop-under">
+    <div class="loop-return" aria-hidden="true"></div>
+    <p class="loop-back">피하면 다시 연습이 없어진다</p>
+  </div>
+  <p class="fig-note">'원어민 같은 영어'라는 계속 올라가는 기준이 더해지면, 실력이 늘어도 영어를 한다고 인정받지 못한다.</p>
+</figure>
+
+<p>실천적 함의는 두 가지다. 효과가 보고된 개입과 자연 발생적 대조는 모두 &#39;실시간으로 지켜보는 한국인 청중&#39;을 제거한 상황이었고(브이로그, 온라인 게시판, 디지털 활동), 유일한 준실험에서는 유창성이 올랐지만 정확성은 그대로였다. 이는 많은 한국인의 말하기 문제가 지식의 부족보다 사회적 위협 아래에서 이미 아는 것을 꺼내지 못하는 문제임을 시사하며, AI 대화 상대가 한국적 장벽에 구조적으로 잘 맞는 도구일 수 있음을 뜻한다. 동시에 Fouser의 관찰대로 AI가 영어를 &#39;말하는 언어&#39;에서 &#39;읽고 검증하는 언어&#39;로 옮겨 놓는다면 말하기를 고칠 사회적 유인은 더 약해질 수 있다. 아직 답이 없는 질문도 분명하다. 한국 성인의 말하기를 대표 표본으로 측정한 국제 자료가 없고, 원인별 비중을 한 연구 안에서 비교한 적이 없으며, IELTS의 대면 인터뷰와 TOEFL의 녹음 독백 사이의 격차가 암시하듯 한국인의 약점이 &#39;말하기&#39; 전반인지 &#39;사람 앞에서의 상호작용&#39;인지조차 따로 측정된 적이 없다.</p>
+
+    </article>
+
+    <section class="refs-section" id="refs" aria-labelledby="refs-h">
+      <h2 id="refs-h">출처 목록</h2>
+      <p class="refs-intro">본문에 처음 나온 순서다. 화살표를 누르면 인용한 자리로 돌아간다. 유료 논문은 대부분 초록까지만 확인했다.</p>
+<ol class="refs">
+<li id="ref-1"><span class="ref-body"><a href="https://www.ef.com/assetscdn/WIBIwq6RdJvcD9bc8RMd/cefcom-epi-site/reports/2026/ef-epi-2026-english.pdf" target="_blank" rel="noopener">EF EPI 2026 report</a><span class="ref-host">ef.com</span></span><span class="backrefs"><a href="#cite-1-1" aria-label="본문 인용 위치 1로 돌아가기">↑1</a><a href="#cite-1-2" aria-label="본문 인용 위치 2로 돌아가기">↑2</a><a href="#cite-1-3" aria-label="본문 인용 위치 3로 돌아가기">↑3</a></span></li>
+<li id="ref-2"><span class="ref-body"><a href="https://www.ets.org/pdfs/toefl/toefl-ibt-test-score-data-summary-2025.pdf" target="_blank" rel="noopener">ETS, TOEFL iBT Test and Score Data Summary 2025</a><span class="ref-host">ets.org</span></span><span class="backrefs"><a href="#cite-2-1" aria-label="본문 인용 위치 1로 돌아가기">↑1</a><a href="#cite-2-2" aria-label="본문 인용 위치 2로 돌아가기">↑2</a></span></li>
+<li id="ref-3"><span class="ref-body"><a href="https://www.iibc-global.org/hubfs/library/default/toeic/official_data/pdf/Worldwide2024.pdf?hsLang=ja" target="_blank" rel="noopener">ETS/IIBC, 2024 Report on Test Takers Worldwide: TOEIC L&amp;R</a><span class="ref-host">iibc-global.org</span></span><span class="backrefs"><a href="#cite-3-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-4"><span class="ref-body"><a href="https://www.iibc-global.org/hubfs/library/default/toeic/official_data/pdf/Worldwide2024_SW.pdf?hsLang=ja" target="_blank" rel="noopener">ETS/IIBC, TOEIC Speaking &amp; Writing 2024</a><span class="ref-host">iibc-global.org</span></span><span class="backrefs"><a href="#cite-4-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-5"><span class="ref-body"><a href="https://www.asiae.co.kr/en/article/2025101309324496864" target="_blank" rel="noopener">Asia Business Daily, 13 Oct 2025</a><span class="ref-host">asiae.co.kr</span></span><span class="backrefs"><a href="#cite-5-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-6"><span class="ref-body"><a href="https://www.ets.org/pdfs/toefl/toefl-ibt-test-score-data-summary-2019.pdf" target="_blank" rel="noopener">ETS TOEFL 2019</a><span class="ref-host">ets.org</span></span><span class="backrefs"><a href="#cite-6-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-7"><span class="ref-body"><a href="https://www.ets.org/pdfs/toefl/toefl-ibt-test-score-data-summary-2021.pdf" target="_blank" rel="noopener">ETS TOEFL 2021</a><span class="ref-host">ets.org</span></span><span class="backrefs"><a href="#cite-7-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-8"><span class="ref-body"><a href="https://www.ets.org/pdfs/toefl/toefl-ibt-test-score-data-summary-2023.pdf" target="_blank" rel="noopener">ETS TOEFL 2023</a><span class="ref-host">ets.org</span></span><span class="backrefs"><a href="#cite-8-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-9"><span class="ref-body"><a href="https://www.ef.com/assetscdn/WIBIwq6RdJvcD9bc8RMd/cefcom-epi-site/reports/2020/ef-epi-2020-english.pdf" target="_blank" rel="noopener">EF EPI 2020 report</a><span class="ref-host">ef.com</span></span><span class="backrefs"><a href="#cite-9-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-10"><span class="ref-body"><a href="https://www.ef.com/assetscdn/WIBIwq6RdJvcD9bc8RMd/cefcom-epi-site/reports/2025/ef-epi-2025-english.pdf" target="_blank" rel="noopener">EF EPI 2025 report</a><span class="ref-host">ef.com</span></span><span class="backrefs"><a href="#cite-10-1" aria-label="본문 인용 위치 1로 돌아가기">↑1</a><a href="#cite-10-2" aria-label="본문 인용 위치 2로 돌아가기">↑2</a></span></li>
+<li id="ref-11"><span class="ref-body"><a href="https://www.ef.com/epi/regions/europe/netherlands/" target="_blank" rel="noopener">EF EPI Netherlands</a><span class="ref-host">ef.com</span></span><span class="backrefs"><a href="#cite-11-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-12"><span class="ref-body"><a href="https://www.ef.com/epi/regions/asia/japan/" target="_blank" rel="noopener">EF Japan</a><span class="ref-host">ef.com</span></span><span class="backrefs"><a href="#cite-12-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-13"><span class="ref-body"><a href="https://www.ef.com/epi/regions/asia/china/" target="_blank" rel="noopener">EF China</a><span class="ref-host">ef.com</span></span><span class="backrefs"><a href="#cite-13-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-14"><span class="ref-body"><a href="https://www.ef.com/epi/regions/asia/vietnam/" target="_blank" rel="noopener">EF Vietnam</a><span class="ref-host">ef.com</span></span><span class="backrefs"><a href="#cite-14-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-15"><span class="ref-body"><a href="https://www.ets.org/pdfs/toefl/toefl-ibt-test-score-data-summary-2024.pdf" target="_blank" rel="noopener">ETS TOEFL 2024</a><span class="ref-host">ets.org</span></span><span class="backrefs"><a href="#cite-15-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-16"><span class="ref-body"><a href="https://www.ef.com/assetscdn/WIBIwq6RdJvcD9bc8RMd/cefcom-epi-site/fact-sheets/2025/ef-epi-fact-sheet-south-korea-english.pdf" target="_blank" rel="noopener">EF 2025 South Korea fact sheet</a><span class="ref-host">ef.com</span></span><span class="backrefs"><a href="#cite-16-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-17"><span class="ref-body"><a href="https://www.koreatimes.co.kr/southkorea/society/20250313/private-education-spending-in-south-korea-hits-all-time-high-despite-falling-number-of-students" target="_blank" rel="noopener">Korea Times, 13 Mar 2025</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-17-1" aria-label="본문 인용 위치 1로 돌아가기">↑1</a><a href="#cite-17-2" aria-label="본문 인용 위치 2로 돌아가기">↑2</a></span></li>
+<li id="ref-18"><span class="ref-body"><a href="https://www.koreajoongangdaily.com/korea/private-education-spending-for-grade-school-students-hits-record-high-in-2025/12560246" target="_blank" rel="noopener">Korea JoongAng Daily, 12 Mar 2026</a><span class="ref-host">koreajoongangdaily.com</span></span><span class="backrefs"><a href="#cite-18-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-19"><span class="ref-body"><a href="https://www.ets.org/pdfs/toeic/toeic-listening-reading-report-test-takers-worldwide.pdf" target="_blank" rel="noopener">ETS, 2025 Report on Test Takers Worldwide: TOEIC L&amp;R</a><span class="ref-host">ets.org</span></span><span class="backrefs"><a href="#cite-19-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-20"><span class="ref-body"><a href="https://biz.heraldcorp.com/article/10943143" target="_blank" rel="noopener">Herald Business, 19 Nov 2026</a><span class="ref-host">biz.heraldcorp.com</span></span><span class="backrefs"><a href="#cite-20-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-21"><span class="ref-body"><a href="https://doi.org/10.1186/s40468-019-0081-z" target="_blank" rel="noopener">Shin 2019, <em>Language Testing in Asia</em> 9:4</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-21-1" aria-label="본문 인용 위치 1로 돌아가기">↑1</a><a href="#cite-21-2" aria-label="본문 인용 위치 2로 돌아가기">↑2</a></span></li>
+<li id="ref-22"><span class="ref-body"><a href="https://doi.org/10.1177/0265532207083744" target="_blank" rel="noopener">Choi 2008</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-22-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-23"><span class="ref-body"><a href="https://scholarworks.sogang.ac.kr/item/5219a356-2c1a-4e0d-82d2-fb5ae321047d" target="_blank" rel="noopener">Yoon &amp; Yoo 2019</a><span class="ref-host">scholarworks.sogang.ac.kr</span></span><span class="backrefs"><a href="#cite-23-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-24"><span class="ref-body"><a href="https://www.hltmag.co.uk/apr21/south-korean-high-school-students" target="_blank" rel="noopener">Manning &amp; Song 2021, <em>HLT Magazine</em></a><span class="ref-host">hltmag.co.uk</span></span><span class="backrefs"><a href="#cite-24-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-25"><span class="ref-body"><a href="https://www.koreatimes.co.kr/amp/southkorea/20141225/csat-english-scores-on-fixed-scale" target="_blank" rel="noopener">Korea Times, 25 Dec 2014</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-25-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-26"><span class="ref-body"><a href="https://discovery.ucl.ac.uk/id/eprint/1525620/" target="_blank" rel="noopener">Kim &amp; Isaacs, UCL Discovery</a><span class="ref-host">discovery.ucl.ac.uk</span></span><span class="backrefs"><a href="#cite-26-1" aria-label="본문 인용 위치 1로 돌아가기">↑1</a><a href="#cite-26-2" aria-label="본문 인용 위치 2로 돌아가기">↑2</a></span></li>
+<li id="ref-27"><span class="ref-body"><a href="https://doi.org/10.1186/s40468-020-00100-7" target="_blank" rel="noopener">Shin &amp; Cho 2020, <em>Language Testing in Asia</em> 10:5</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-27-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-28"><span class="ref-body"><a href="https://doi.org/10.1007/s40299-016-0301-6" target="_blank" rel="noopener">Lee &amp; Lee 2016, <em>The Asia-Pacific Education Researcher</em></a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-28-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-29"><span class="ref-body"><a href="https://www.ritsumei.ac.jp/acd/re/k-rsc/lcs/kiyou/pdf_21-2/RitsIILCS_21.2pp21-34KWON.pdf" target="_blank" rel="noopener">Kwon 2009/10, <em>Ritsumeikan Studies in Language and Culture</em></a><span class="ref-host">ritsumei.ac.jp</span></span><span class="backrefs"><a href="#cite-29-1" aria-label="본문 인용 위치 1로 돌아가기">↑1</a><a href="#cite-29-2" aria-label="본문 인용 위치 2로 돌아가기">↑2</a><a href="#cite-29-3" aria-label="본문 인용 위치 3로 돌아가기">↑3</a></span></li>
+<li id="ref-30"><span class="ref-body"><a href="https://www.koreatimes.co.kr/amp/southkorea/20120906/once-flourishing-english-villages-struggle-to-survive" target="_blank" rel="noopener">Korea Times, 6 Sep 2012</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-30-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-31"><span class="ref-body"><a href="https://www.koreatimes.co.kr/amp/southkorea/20150902/no-of-native-english-teachers-decreases-every-year" target="_blank" rel="noopener">Korea Times, 2 Sep 2015</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-31-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-32"><span class="ref-body"><a href="https://en.sedaily.com/society/2026/07/05/absolute-grading-fuels-grade-1-race-english-tutoring-rises" target="_blank" rel="noopener">Seoul Economic Daily, 5 Jul 2026</a><span class="ref-host">en.sedaily.com</span></span><span class="backrefs"><a href="#cite-32-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-33"><span class="ref-body"><a href="https://doi.org/10.2307/3588000" target="_blank" rel="noopener">Li 1998</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-33-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-34"><span class="ref-body"><a href="https://old.hltmag.co.uk/dec12/sart03.htm" target="_blank" rel="noopener">Park, <em>HLT Magazine</em></a><span class="ref-host">old.hltmag.co.uk</span></span><span class="backrefs"><a href="#cite-34-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-35"><span class="ref-body"><a href="https://pure.ewha.ac.kr/en/publications/revisiting-key-issues-in-applying-the-communicative-approach-in-k/" target="_blank" rel="noopener">Jeon &amp; Yin 2022</a><span class="ref-host">pure.ewha.ac.kr</span></span><span class="backrefs"><a href="#cite-35-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-36"><span class="ref-body"><a href="https://doi.org/10.1002/tesq.41" target="_blank" rel="noopener">Shin 2012</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-36-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-37"><span class="ref-body"><a href="https://doi.org/10.2307/3588380" target="_blank" rel="noopener">Butler 2004</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-37-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-38"><span class="ref-body"><a href="https://publications.aston.ac.uk/id/eprint/20718/1/Issues_and_new_challenges_in_teaching_English_to_young_learners.pdf" target="_blank" rel="noopener">Garton 2014, <em>Current Issues in Language Planning</em></a><span class="ref-host">publications.aston.ac.uk</span></span><span class="backrefs"><a href="#cite-38-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-39"><span class="ref-body"><a href="https://etheses.whiterose.ac.uk/id/eprint/25580/1/Jang_EJ_Education_PhD_2018.pdf" target="_blank" rel="noopener">Jang 2018, PhD thesis, University of Leeds</a><span class="ref-host">etheses.whiterose.ac.uk</span></span><span class="backrefs"><a href="#cite-39-1" aria-label="본문 인용 위치 1로 돌아가기">↑1</a><a href="#cite-39-2" aria-label="본문 인용 위치 2로 돌아가기">↑2</a></span></li>
+<li id="ref-40"><span class="ref-body"><a href="https://wpel.gse.upenn.edu/sites/default/files//WPEL30.1Kim.pdf" target="_blank" rel="noopener">Kim 2015</a><span class="ref-host">wpel.gse.upenn.edu</span></span><span class="backrefs"><a href="#cite-40-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-41"><span class="ref-body"><a href="https://doi.org/10.1080/13670050.2011.573067" target="_blank" rel="noopener">Park 2011</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-41-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-42"><span class="ref-body"><a href="https://doi.org/10.1017/S0047404512000887" target="_blank" rel="noopener">Piller &amp; Cho 2013</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-42-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-43"><span class="ref-body"><a href="https://doi.org/10.1080/01434632.2012.661438" target="_blank" rel="noopener">Jeon 2012, <em>Journal of Multilingual and Multicultural Development</em></a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-43-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-44"><span class="ref-body"><a href="https://doi.org/10.1111/j.1944-9720.2009.01012.x" target="_blank" rel="noopener">Kim 2009</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-44-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-45"><span class="ref-body"><a href="https://files.eric.ed.gov/fulltext/ED416703.pdf" target="_blank" rel="noopener">Truitt 1995, ERIC ED416703</a><span class="ref-host">files.eric.ed.gov</span></span><span class="backrefs"><a href="#cite-45-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-46"><span class="ref-body"><a href="https://doi.org/10.1177/0033688206071315" target="_blank" rel="noopener">Woodrow 2006</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-46-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-47"><span class="ref-body"><a href="https://doi.org/10.1017/S0272263118000311" target="_blank" rel="noopener">Teimouri, Goetze &amp; Plonsky 2019, <em>SSLA</em></a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-47-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-48"><span class="ref-body"><a href="https://doi.org/10.1111/modl.12590" target="_blank" rel="noopener">Zhang 2019, <em>Modern Language Journal</em></a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-48-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-49"><span class="ref-body"><a href="https://rave.ohiolink.edu/etdc/view?acc_num=osu1101267838" target="_blank" rel="noopener">Kim 2004, OhioLINK</a><span class="ref-host">rave.ohiolink.edu</span></span><span class="backrefs"><a href="#cite-49-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-50"><span class="ref-body"><a href="https://doi.org/10.1017/S0267190523000090" target="_blank" rel="noopener">Lee &amp; Chiu 2023</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-50-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-51"><span class="ref-body"><a href="https://repository.eduhk.hk/en/publications/cross-cultural-insights-into-korean-and-swedish-secondary-school-/" target="_blank" rel="noopener">Lee, Sylvén &amp; Lee 2021, <em>JMMD</em></a><span class="ref-host">repository.eduhk.hk</span></span><span class="backrefs"><a href="#cite-51-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-52"><span class="ref-body"><a href="https://core.ac.uk/works/8307221" target="_blank" rel="noopener">Edwards 2006, CORE</a><span class="ref-host">core.ac.uk</span></span><span class="backrefs"><a href="#cite-52-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-53"><span class="ref-body"><a href="https://doi.org/10.1075/prag.21.2.05par" target="_blank" rel="noopener">Park 2011, <em>Pragmatics</em> 21(2)</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-53-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-54"><span class="ref-body"><a href="https://doi.org/10.1515/opli-2018-0010" target="_blank" rel="noopener">Rüdiger 2018</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-54-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-55"><span class="ref-body"><a href="https://doi.org/10.1080/15348458.2015.1019783" target="_blank" rel="noopener">Vasilopoulos 2015, <em>Journal of Language, Identity &amp; Education</em></a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-55-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-56"><span class="ref-body"><a href="https://jspark779.wordpress.com/2015/08/14/structures-of-feeling-in-unequal-englishes/" target="_blank" rel="noopener">Park 2015, author's page</a><span class="ref-host">jspark779.wordpress.com</span></span><span class="backrefs"><a href="#cite-56-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-57"><span class="ref-body"><a href="https://link.springer.com/chapter/10.1057/9781137461223_4" target="_blank" rel="noopener">chapter in <em>Unequal Englishes</em></a><span class="ref-host">link.springer.com</span></span><span class="backrefs"><a href="#cite-57-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-58"><span class="ref-body"><a href="https://tesl-ej.org/wordpress/issues/volume14/ej56/ej56r5/" target="_blank" rel="noopener">TESL-EJ review of Park 2009</a><span class="ref-host">tesl-ej.org</span></span><span class="backrefs"><a href="#cite-58-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-59"><span class="ref-body"><a href="https://doi.org/10.1515/9783110214079" target="_blank" rel="noopener">book DOI</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-59-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-60"><span class="ref-body"><a href="https://doi.org/10.1515/multi-2013-0047" target="_blank" rel="noopener">Cho 2015</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-60-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-61"><span class="ref-body"><a href="https://doi.org/10.1002/tesj.209" target="_blank" rel="noopener">Choi 2015</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-61-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-62"><span class="ref-body"><a href="https://doi.org/10.1093/elt/54.1.31" target="_blank" rel="noopener">Littlewood 2000</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-62-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-63"><span class="ref-body"><a href="https://doi.org/10.1016/S0346-251X%2800%2900015-4" target="_blank" rel="noopener">Cheng 2000</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-63-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-64"><span class="ref-body"><a href="https://doi.org/10.1111/bjet.13381" target="_blank" rel="noopener">Jin 2024</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-64-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-65"><span class="ref-body"><a href="https://doi.org/10.1080/01434632.2021.1918699" target="_blank" rel="noopener">Lee, Xie &amp; Lee, <em>JMMD</em></a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-65-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-66"><span class="ref-body"><a href="https://doi.org/10.1111/j.1467-1770.1983.tb00946.x" target="_blank" rel="noopener">Borden et al. 1983</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-66-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-67"><span class="ref-body"><a href="https://doi.org/10.1121/1.421225" target="_blank" rel="noopener">Ingram &amp; Park 1998</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-67-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-68"><span class="ref-body"><a href="https://scholarworks.iu.edu/journals/index.php/iulcwp/article/view/25962" target="_blank" rel="noopener">Silbert, de Jong &amp; Park 2005, <em>IULC Working Papers</em></a><span class="ref-host">scholarworks.iu.edu</span></span><span class="backrefs"><a href="#cite-68-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-69"><span class="ref-body"><a href="https://doi.org/10.1017/S1366728918001050" target="_blank" rel="noopener">Darcy &amp; Thomas 2019</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-69-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-70"><span class="ref-body"><a href="https://doi.org/10.1177/00238309070500010201" target="_blank" rel="noopener">Kabak &amp; Idsardi 2007</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-70-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-71"><span class="ref-body"><a href="https://doi.org/10.1017/S136672890999006X" target="_blank" rel="noopener">Baker 2010, <em>Bilingualism: Language and Cognition</em></a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-71-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-72"><span class="ref-body"><a href="https://doi.org/10.1017/S1366728900000225" target="_blank" rel="noopener">Yeni-Komshian, Flege &amp; Liu 2000, <em>Bilingualism: Language and Cognition</em></a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-72-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-73"><span class="ref-body"><a href="https://pubmed.ncbi.nlm.nih.gov/2920538/" target="_blank" rel="noopener">Johnson &amp; Newport 1989</a><span class="ref-host">pubmed.ncbi.nlm.nih.gov</span></span><span class="backrefs"><a href="#cite-73-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-74"><span class="ref-body"><a href="https://doi.org/10.1017/S1366728913000333" target="_blank" rel="noopener">Lin et al. 2014, <em>Bilingualism: Language and Cognition</em></a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-74-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-75"><span class="ref-body"><a href="https://doi.org/10.1017/S0272263106060207" target="_blank" rel="noopener">Lee, Guion &amp; Harada 2006</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-75-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-76"><span class="ref-body"><a href="https://doi.org/10.1017/S0142716419000298" target="_blank" rel="noopener">Lee &amp; Song 2019</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-76-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-77"><span class="ref-body"><a href="https://doi.org/10.1017/S0272263106060013" target="_blank" rel="noopener">Trofimovich &amp; Baker 2006</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-77-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-78"><span class="ref-body"><a href="https://doi.org/10.1017/S0272263117000031" target="_blank" rel="noopener">Jung, Kim &amp; Murphy 2017</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-78-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-79"><span class="ref-body"><a href="https://doi.org/10.1017/S0272263115000352" target="_blank" rel="noopener">Murakami &amp; Alexopoulou 2016</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-79-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-80"><span class="ref-body"><a href="https://doi.org/10.1111/j.1467-9922.2009.00524.x" target="_blank" rel="noopener">Luk &amp; Shirai 2009</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-80-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-81"><span class="ref-body"><a href="https://doi.org/10.1191/0267658304sr228oa" target="_blank" rel="noopener">Park 2004</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-81-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-82"><span class="ref-body"><a href="https://pubmed.ncbi.nlm.nih.gov/19394593/" target="_blank" rel="noopener">Shin &amp; Christianson 2009</a><span class="ref-host">pubmed.ncbi.nlm.nih.gov</span></span><span class="backrefs"><a href="#cite-82-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-83"><span class="ref-body"><a href="https://doi.org/10.1017/S0272263108080315" target="_blank" rel="noopener">Choi &amp; Lantolf 2008</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-83-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-84"><span class="ref-body"><a href="https://webarchive.library.unt.edu/web/20210105072258/https://www.state.gov/foreign-language-training" target="_blank" rel="noopener">U.S. Department of State, archived</a><span class="ref-host">webarchive.library.unt.edu</span></span><span class="backrefs"><a href="#cite-84-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-85"><span class="ref-body"><a href="https://docs.iza.org/dp1246.pdf" target="_blank" rel="noopener">Chiswick &amp; Miller, IZA DP 1246</a><span class="ref-host">docs.iza.org</span></span><span class="backrefs"><a href="#cite-85-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-86"><span class="ref-body"><a href="https://doi.org/10.1080/00036840701857960" target="_blank" rel="noopener">Kim &amp; Lee 2010</a><span class="ref-host">doi.org</span></span><span class="backrefs"><a href="#cite-86-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-87"><span class="ref-body"><a href="https://listserv.linguistlist.org/pipermail/lgpolicy-list/2002-April/000061.html" target="_blank" rel="noopener">LINGUIST lgpolicy-list reprint</a><span class="ref-host">listserv.linguistlist.org</span></span><span class="backrefs"><a href="#cite-87-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-88"><span class="ref-body"><a href="https://www.taipeitimes.com/News/editorials/archives/2006/04/05/2003301085" target="_blank" rel="noopener">Taipei Times / AFP, 5 Apr 2006</a><span class="ref-host">taipeitimes.com</span></span><span class="backrefs"><a href="#cite-88-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-89"><span class="ref-body"><a href="https://www.voanews.com/a/a-13-2006-05-08-voa15/398573.html" target="_blank" rel="noopener">VOA</a><span class="ref-host">voanews.com</span></span><span class="backrefs"><a href="#cite-89-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-90"><span class="ref-body"><a href="https://listserv.linguistlist.org/pipermail/lgpolicy-list/2008-June/007309.html" target="_blank" rel="noopener">LINGUIST lgpolicy-list reprint</a><span class="ref-host">listserv.linguistlist.org</span></span><span class="backrefs"><a href="#cite-90-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-91"><span class="ref-body"><a href="https://www.rte.ie/news/newslens/2025/1212/1548585-south-korea-exam" target="_blank" rel="noopener">RTÉ, 12 Dec 2025</a><span class="ref-host">rte.ie</span></span><span class="backrefs"><a href="#cite-91-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-92"><span class="ref-body"><a href="https://languagelog.ldc.upenn.edu/nll/?p=72283" target="_blank" rel="noopener">Language Log</a><span class="ref-host">languagelog.ldc.upenn.edu</span></span><span class="backrefs"><a href="#cite-92-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-93"><span class="ref-body"><a href="https://www.koreatimes.co.kr/southkorea/education/20251114/does-suneung-english-exam-gauge-real-world-proficiency" target="_blank" rel="noopener">Korea Times, 14 Nov 2025</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-93-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-94"><span class="ref-body"><a href="https://www.koreajoongangdaily.com/opinion/letters-is-english-speaking-class-a-waste-of-time/10049349" target="_blank" rel="noopener">Korea JoongAng Daily, 29 Nov 2012</a><span class="ref-host">koreajoongangdaily.com</span></span><span class="backrefs"><a href="#cite-94-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-95"><span class="ref-body"><a href="https://www.koreatimes.co.kr/amp/opinion/20241105/problems-of-english-education-in-south-korean-high-schools" target="_blank" rel="noopener">Korea Times, 5 Nov 2024</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-95-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-96"><span class="ref-body"><a href="https://www.koreatimes.co.kr/opinion/20160606/time-and-place-for-konglish" target="_blank" rel="noopener">Korea Times, 6 Jun 2016</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-96-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-97"><span class="ref-body"><a href="https://www.koreajoongangdaily.com/opinion/viewpoint-he-who-hesitates-is-lost-in-translation/10429228" target="_blank" rel="noopener">Korea JoongAng Daily, 21 Jun 2009</a><span class="ref-host">koreajoongangdaily.com</span></span><span class="backrefs"><a href="#cite-97-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-98"><span class="ref-body"><a href="https://www.koreatimes.co.kr/opinion/20220927/learning-english-the-nordic-way" target="_blank" rel="noopener">Korea Times, 27 Sep 2022</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-98-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-99"><span class="ref-body"><a href="https://www.koreatimes.co.kr/opinion/20071015/whats-up-illusion" target="_blank" rel="noopener">Korea Times, 15 Oct 2007</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-99-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-100"><span class="ref-body"><a href="https://www.koreaherald.com/article/3843254" target="_blank" rel="noopener">Korea Herald, 23 Aug 2024</a><span class="ref-host">koreaherald.com</span></span><span class="backrefs"><a href="#cite-100-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-101"><span class="ref-body"><a href="https://www.koreatimes.co.kr/amp/opinion/20090614/is-poor-english-of-koreans-cultural" target="_blank" rel="noopener">Korea Times, &quot;Is Poor English of Koreans Cultural?&quot;</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-101-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-102"><span class="ref-body"><a href="https://www.koreatimes.co.kr/opinion/20090504/why-few-koreans-master-english" target="_blank" rel="noopener">Korea Times, 4 May 2009</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-102-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-103"><span class="ref-body"><a href="https://www.sdkrashen.com/content/articles/2015_cho_and_krashen_pdf_cure_for_english_fever.pdf" target="_blank" rel="noopener">Cho &amp; Krashen 2015</a><span class="ref-host">sdkrashen.com</span></span><span class="backrefs"><a href="#cite-103-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-104"><span class="ref-body"><a href="https://www.koreatimes.co.kr/amp/opinion/20110523/english-educating-approach" target="_blank" rel="noopener">Korea Times, 2011</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-104-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-105"><span class="ref-body"><a href="https://www.thestar.com.my/news/focus/2023/08/20/english-proficiency-of-south-koreans-more-than-lingua-franca" target="_blank" rel="noopener">The Star reprint of Korea Herald column, 2023</a><span class="ref-host">thestar.com.my</span></span><span class="backrefs"><a href="#cite-105-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-106"><span class="ref-body"><a href="https://www.koreaherald.com/article/10729613" target="_blank" rel="noopener">Korea Herald, 1 May 2026</a><span class="ref-host">koreaherald.com</span></span><span class="backrefs"><a href="#cite-106-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-107"><span class="ref-body"><a href="https://www.koreatimes.co.kr/opinion/20260910/the-teachers-struggle-in-the-age-of-ai" target="_blank" rel="noopener">Korea Times, 10 Sep 2026</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-107-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+<li id="ref-108"><span class="ref-body"><a href="https://www.koreatimes.co.kr/opinion/20261118/can-classroom-english-teaching-ai-tutoring-coexist" target="_blank" rel="noopener">Korea Times, 18 Nov 2026</a><span class="ref-host">koreatimes.co.kr</span></span><span class="backrefs"><a href="#cite-108-1" aria-label="본문 인용 위치 1로 돌아가기">↑</a></span></li>
+</ol>
+    </section>
+
+    <footer class="colophon">
+      <p>이 문서는 2026년 12월 7일 기준으로 공개된 해외 논문, 언론 칼럼, 시험 기관 통계를 조사해 정리한 것이다. 칼럼 인용문은 자동 판독으로 추출했으므로 다시 인용하기 전에 원문과 대조해야 한다.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  // 목차: 지금 읽는 절 표시
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var ticking = false;
+  function spy() {
+    ticking = false;
+    var current = -1;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i] && targets[i].getBoundingClientRect().top < 150) current = i;
+    }
+    links.forEach(function (a, i) {
+      if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.toc > ol > li').forEach(function (li) {
+      var on = current >= 0 && li.contains(links[current]);
+      li.classList.toggle('open', on);
+      if (on && links[current].parentNode !== li) li.firstElementChild.setAttribute('aria-current', 'true');
+    });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
+
+  // 출처 번호: 올리면 출처가 뜬다
+  var pop = document.createElement('div');
+  pop.className = 'pop';
+  pop.hidden = true;
+  pop.setAttribute('role', 'tooltip');
+  document.body.appendChild(pop);
+  var timer;
+  function show(a) {
+    clearTimeout(timer);
+    var li = document.getElementById('ref-' + a.getAttribute('data-ref'));
+    if (!li) return;
+    pop.innerHTML = li.querySelector('.ref-body').innerHTML;
+    pop.hidden = false;
+    var r = a.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth;
+    var x = r.left + r.width / 2 - pop.offsetWidth / 2;
+    x = Math.max(12, Math.min(x, vw - pop.offsetWidth - 12));
+    var y = r.bottom + 8;
+    if (y + pop.offsetHeight + 12 > window.innerHeight) y = r.top - pop.offsetHeight - 8;
+    pop.style.left = (x + window.scrollX) + 'px';
+    pop.style.top = (y + window.scrollY) + 'px';
+  }
+  function hide() { timer = setTimeout(function () { pop.hidden = true; }, 200); }
+  document.querySelectorAll('sup.cite a').forEach(function (a) {
+    a.addEventListener('mouseenter', function () { show(a); });
+    a.addEventListener('mouseleave', hide);
+    a.addEventListener('focus', function () { show(a); });
+    a.addEventListener('blur', hide);
+  });
+  pop.addEventListener('mouseenter', function () { clearTimeout(timer); });
+  pop.addEventListener('mouseleave', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pop.hidden = true; });
+})();
+</script>
+</body>
+</html>
